@@ -16,6 +16,14 @@ describe("CI workflow", () => {
     expect(read(".github/workflows/ci.yml")).not.toMatch(/^\s+version:/m);
   });
 
+  it("starts every lockfile document with lockfileVersion, so a frozen install can read it", () => {
+    const docs = read("pnpm-lock.yaml")
+      .split(/^---$/m)
+      .filter((d) => d.trim());
+    expect(docs).toHaveLength(2);
+    for (const d of docs) expect(d.trimStart().startsWith("lockfileVersion: '9.0'")).toBe(true);
+  });
+
   it("pins Node once, the same in .node-version and engines", () => {
     // Goldens compare floats exactly, so CI and Workers Builds must run the V8 that recorded them.
     const pkg = JSON.parse(read("package.json"));
