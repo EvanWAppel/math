@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "jsdom": "^31.3.0",
@@ -27,5 +28,10 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.29.1"
+  "packageManager": "pnpm@11.29.1",
+  "dependencies": {
+    "@fontsource/jost": "^6.0.0",
+    "@fontsource/stix-two-math": "^6.0.0",
+    "@fontsource/stix-two-text": "^6.0.0"
+  }
 }

@@ -44,7 +44,7 @@ describe("stylesheet", () => {
     expect(fills.filter((s) => /\btext\b/.test(s)).sort()).toEqual([".field svg text", "svg text"]);
   });
 
-  it("ships unminified and unchanged through the build", async () => {
+  it("ships unminified and unchanged through the build, after the font faces", async () => {
     const outDir = mkdtempSync(join(tmpdir(), "math-css-"));
     const env = process.env.NODE_ENV;
     process.env.NODE_ENV = "production";
@@ -57,7 +57,12 @@ describe("stylesheet", () => {
       });
       const css = readdirSync(join(outDir, "assets")).filter((f) => f.endsWith(".css"));
       expect(css).toHaveLength(1);
-      expect(readFileSync(join(outDir, "assets", css[0] ?? ""), "utf8").trim()).toBe(ours.trim());
+      // The self-hosted @font-face rules (D-008) come first, then our sheet unchanged.
+      const built = readFileSync(join(outDir, "assets", css[0] ?? ""), "utf8").trim();
+      expect(built.endsWith(ours.trim())).toBe(true);
+      expect(built.slice(0, built.length - ours.trim().length)).toMatch(
+        /^((\/\*[^*]*\*\/|@font-face\s*\{[^}]*\})\s*)+$/,
+      );
     } finally {
       process.env.NODE_ENV = env;
       rmSync(outDir, { recursive: true, force: true });

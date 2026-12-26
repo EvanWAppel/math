@@ -45,10 +45,10 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [ ] T-V02 Evan ticks every row (BLOCKED.md); any correction is a DECISIONS entry and a golden exclusion
 
 ## G6 · Launch polish
-- [ ] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence. Check the subsets cover θ, π, √, ∫, ∑, ′ and the minus sign. Don't add STIX Two Text 600 italic: legacy's faux bold is part of the look (D-008)
-- [ ] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
-- [ ] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP, `frame-ancestors 'none'`; immutable `/assets/*`
-- [ ] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
+- [x] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence. Check the subsets cover θ, π, √, ∫, ∑, ′ and the minus sign. Don't add STIX Two Text 600 italic: legacy's faux bold is part of the look (D-008)
+- [x] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
+- [x] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP, `frame-ancestors 'none'`; immutable `/assets/*`
+- [x] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
 
 ## G7 · Deploy
 - [ ] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404
