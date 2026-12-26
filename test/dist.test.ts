@@ -98,6 +98,8 @@ describe("launch polish", () => {
   });
 
   it("covers every non-ASCII character the page shows with a self-hosted face", () => {
+    // Checked against all faces together, not per family: Jost has no Greek, so θ and π in SVG
+    // labels fall back down the --sans stack, exactly as with legacy's Google-hosted Jost.
     const ranges = [...tightCss().matchAll(/@font-face\{[^}]*unicode-range:([^;}]+)/g)].flatMap(
       (m) =>
         (m[1] ?? "").split(",").map((r) => {
