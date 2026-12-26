@@ -19,7 +19,7 @@ describe("index.html", () => {
 
   it("has no inline style, inline script or event-handler attribute", () => {
     expect(index).not.toMatch(/\sstyle=/);
-    expect(index).not.toMatch(/<script>/);
+    expect(index).not.toMatch(/<script(?![^>]*\bsrc=)/);
     expect(index).not.toMatch(/\son[a-z]+=/);
   });
 

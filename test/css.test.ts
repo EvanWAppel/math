@@ -31,6 +31,10 @@ describe("stylesheet", () => {
     expect(added.sort()).toEqual(want.sort());
   });
 
+  it("puts .mt-36 after .btns, since both are (0,1,0) and the later margin-top must win", () => {
+    expect(ours.indexOf(".mt-36{")).toBeGreaterThan(ours.indexOf(".btns{"));
+  });
+
   it("fill classes outrank every legacy rule that sets fill on svg text", () => {
     // Legacy's own text fills are `svg text` (0,0,2) and `.field svg text` (0,1,2); an inline
     // style beat both, so the class selector must too: `:root svg text.fill-x` is (0,2,2).

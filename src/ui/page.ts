@@ -152,7 +152,9 @@ export function mountPage(doc: Document = document): void {
       const n = val("tn");
       text("ot", n);
       text("y1", 2 * n - 1);
-      text("y2", f(geo.e ?? Number.NaN, 1));
+      // Legacy's f(geo.e, 1) throws if the series figure was never drawn; so does this.
+      if (geo.e === undefined) throw new Error("mountPage: series readout before its figure drew");
+      text("y2", f(geo.e, 1));
     },
   };
   const go = (k: string) => {
