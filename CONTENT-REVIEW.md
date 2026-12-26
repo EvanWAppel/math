@@ -54,6 +54,9 @@ Each displayed equation, as the MathML renders it.
 
 The page's own reasoning: the “Try it” prompts and the readouts' fixed labels. The page says explanations without a mark are its own.
 
+- [ ] **Sine and cosine are the two legs of one triangle** — Those two lengths meet at a right angle, and the radius closes the triangle. Pythagoras then says the squares built on the legs fill the square built on the radius, which has area 1: **(attributed)**
+- [ ] **Tangent is the steepness of the radius** — To see it as a length, stand a wall against the circle at x = 1 and extend the radius until it hits. A run of 1 makes the rise equal to the slope.
+- [ ] **Calculus asks two questions about a curve: how steep, and how much** — Every line below touches the sine wave at one point and matches its slope there. The wave itself is not drawn. The lines alone reveal it, and that is the idea to hold on to: know the slope everywhere, plus one starting height, and you know the curve.
 - [ ] **A radian is the radius, bent around the rim** — Try it. Lay down exactly three strings. How far short of the half turn do you stop? That gap is π − 3, about 0.14.
 - [ ] **Sine and cosine are the two legs of one triangle** — Try it. Find the angle where the red and blue squares match. Each must be ½, so each side is √½, about 0.707.
 - [ ] **Tangent is the steepness of the radius** — Try it. Creep up on 90° from below, then step past it. The hit point runs off the top and comes back from the bottom.
