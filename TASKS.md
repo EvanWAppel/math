@@ -19,10 +19,10 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [ ] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager`); Vite `assetsInlineLimit: 0`
 
 ## G2 · Oracle
-- [ ] T-O01 Page harness and boot contract shared by legacy and TS: classic scripts in jsdom's realm (TS bundled to an inlined IIFE, CSS inlined); stubs in `beforeParse` (`ResizeObserver`, all-visible `IntersectionObserver`, SVG `clientWidth` at three widths, `getBoundingClientRect`, `setPointerCapture`, `PointerEvent`, `matchMedia`, `document.hidden`, manual RAF and `performance.now`); real URL. Test pins the file's SHA-256 and its one script block
-- [ ] T-O02 Snapshot projection of `<body>`: text, attributes listed in the PRD, input and output state, SVG `viewBox`, height and markup with sorted attributes, styles as property maps; legacy `style="fill:…"` and the `--ink` override mapped to their replacement classes (D-003)
+- [ ] T-O01 Page harness and boot contract shared by legacy and TS: classic scripts in jsdom's realm (TS bundled to an inlined IIFE, CSS inlined); stubs in `beforeParse` (`ResizeObserver`, controllable `IntersectionObserver`, per-figure `clientWidth` table in `test/helpers/widths.ts`, `getBoundingClientRect`, `setPointerCapture`, `PointerEvent`, `matchMedia`, settable `document.hidden`, manual RAF/cAF and `performance.now`; `pretendToBeVisual` off); real URL. Test pins the file's SHA-256 and its one script block
+- [ ] T-O02 Snapshot projection of `<body>`: text, attributes listed in the PRD, input and output state, SVG `viewBox`, height and markup with sorted attributes, `class` as a set, styles as property maps; legacy `style="fill:…"` and the `--ink` override mapped to their replacement classes (D-003)
 - [ ] T-O03 Legacy-internals helper: in-memory boot with an appended export line, exposing `f`, `n1`, `L`, `O`, `G`, `X`, `Q`, `area`, `wedge`, `piX`, `riemann`, `poly`. Never edits the file
-- [ ] T-O04 Scenarios (PRD list) × three widths: hero angles incl. 89.5/90/90.5 and the 360° clamp; all drags incl. the radians wrap; play + N frames + pause; motion vs reduced motion at boot; sliders min/mid/max; wave presets; "Close the gap" full and interrupted; Riemann rules; theorem edge past π/2 and 3π/2; series 1/4/10; every quiz answer, score, Start over; source titles
+- [ ] T-O04 Scenarios (PRD list) × three viewports, plus boundary widths: hero angles incl. 89.5/90/90.5, the four quadrants and the 360° clamp; mouse and touch drags incl. the radians wrap; play + N frames + pause, paused by drag or slider, hero scrolled out, `document.hidden`; squares/tangent scrolled out then in; motion vs reduced motion at boot; sliders min/mid/max; wave presets; "Close the gap" (motion on) full, interrupted by pointerdown/keydown on `#gh`, fought by a drag, restarted from h < 0.1, and under reduced motion; Riemann rules; theorem edge past π/2 and 3π/2; series 1/4/10; every quiz answer, score, Start over; source titles
 - [ ] T-O05 Record goldens (quantized, D-009); legacy harness test asserts legacy matches its own goldens
 
 ## G3 · Pure core (test-first)
@@ -45,10 +45,10 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [ ] T-V02 Evan ticks every row (BLOCKED.md); any correction is a DECISIONS entry and a golden exclusion
 
 ## G6 · Launch polish
-- [ ] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence
+- [ ] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence. Check the subsets cover θ, π, √, ∫, ∑, ′ and the minus sign. Don't add STIX Two Text 600 italic: legacy's faux bold is part of the look (D-008)
 - [ ] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
 - [ ] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP, `frame-ancestors 'none'`; immutable `/assets/*`
-- [ ] T-P04 CSP guard test over `dist/` and every rendered scenario
+- [ ] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
 
 ## G7 · Deploy
 - [ ] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404

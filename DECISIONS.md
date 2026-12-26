@@ -10,7 +10,7 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 ## D-002 · 2026-12-25 · Golden master: journey snapshots of the legacy page *(confirmed by Evan 2026-12-26)*
 **Chose:** keep the artifact as `legacy/index.html`. Boot it in jsdom, drive it through fixed journeys at three widths, and snapshot what it renders. The TS page must match every snapshot.
 **Rejected:** unit tests against hand-computed expectations only; extracting a model to run in `node:vm` (there is no separate model, since every figure reads the DOM for its state).
-**Why:** "faithful" needs an oracle, and the page is deterministic once motion and observers are stubbed. Cost: jsdom needs layout, observer, pointer, `matchMedia` and animation-frame stubs, and the port must keep the original order of floating-point operations.
+**Why:** "faithful" needs an oracle, and the page is deterministic once motion and observers are stubbed. Cost: jsdom needs per-figure widths, a controllable `IntersectionObserver`, pointer, `matchMedia`, `document.hidden` and animation-frame (`requestAnimationFrame`/`cancelAnimationFrame`) stubs, and the port must keep the original order of floating-point operations.
 
 ## D-003 · 2026-12-25 · Strict CSP, no `'unsafe-inline'` *(confirmed by Evan 2026-12-25)*
 **Chose:** move the two static margins and the squares figure's `--ink` override into classes, and emit fill classes for the coloured SVG labels instead of `style="fill:…"`. The snapshot maps each legacy inline style to its replacement class.
@@ -40,12 +40,12 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 ## D-008 · 2026-12-25 · Self-host the three fonts *(confirmed by Evan 2026-12-25)*
 **Chose:** serve Jost, STIX Two Text and STIX Two Math from the site via `@fontsource`. If STIX Two Math isn't published there, vendor its OFL woff2 with the licence.
 **Rejected:** keeping Google Fonts (interior-design).
-**Why:** it removes the only third-party request, so the CSP stays self-only apart from the analytics beacon. Cost: the font weights and styles must match what the Google Fonts URL asked for (Jost 400/500/600; STIX Two Text 400, 600 and 400 italic; STIX Two Math 400).
+**Why:** it removes the only third-party request, so the CSP stays self-only apart from the analytics beacon. Cost: the font weights and styles must match what the Google Fonts URL asked for (Jost 400/500/600; STIX Two Text 400, 600 and 400 italic; STIX Two Math 400). Bold italic text (`.B`/`.R` around `<i>`) is synthesized by the browser in legacy, and the port keeps it that way rather than adding a 600 italic face.
 
 ## D-009 · 2026-12-25 · Exact lockstep, quantized golden files *(confirmed by Evan 2026-12-26)*
 **Chose:** the proof of faithfulness is a lockstep run, TS against legacy on the same machine and compared exactly. The committed golden files quantize numbers to 9 significant digits, so they pass on any platform and serve as the alarm for harness changes.
 **Rejected:** exact committed goldens (traffic-jam's CI went red from a 1-ulp difference between macOS arm64 and ubuntu x64, its D-009).
-**Why:** most coordinates are already rounded to one decimal by `n1`, but readouts print up to three decimals from `sin`, `cos`, `tan` and `hypot`, and portability across V8 builds isn't guaranteed. Trade-off: a drift across a rounding boundary could still flip one golden; the lockstep stays exact either way.
+**Why:** most coordinates are rounded to one decimal by `n1`, but `wedge` emits raw doubles into path data, and readouts print up to three decimals from `sin`, `cos`, `tan` and `hypot`, and portability across V8 builds isn't guaranteed. Trade-off: a drift across a rounding boundary could still flip one golden; the lockstep stays exact either way.
 
 ## D-010 · 2026-12-25 · Linear groups, CI as a required check *(confirmed by Evan 2026-12-26)*
 **Chose:** one branch and PR per task group, a fresh-context review before each merge, and GitHub Actions (lint, typecheck, test, build) required on `main`.

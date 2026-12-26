@@ -57,7 +57,7 @@ Carried over from the artifact unchanged:
 
 | Area | Behavior |
 |---|---|
-| Hero | Unit circle, sine/cosine triangle, unrolled waves; drag the point or use the angle slider; Play/Pause; autoplay unless `prefers-reduced-motion`; readouts for degrees, radians, sine, cosine; the animation pauses when the hero is off-screen or the tab is hidden |
+| Hero | Unit circle, sine/cosine triangle, unrolled waves; drag the point or use the angle slider; Play/Pause; autoplay unless `prefers-reduced-motion`; readouts for degrees, radians, sine, cosine; the animation advances only while the hero is near the viewport and the tab is not hidden; any figure drag or angle-slider input pauses it and the button reads Play |
 | Shared angle | Hero, Pythagorean-squares and tangent figures share one angle; any of their three sliders or drags moves all three |
 | Radians | Arc-length slider 0–2π; radius-length strings laid round the rim and unrolled; drag wraps at the ends |
 | Sine and cosine | Squares on each leg and on the radius; sin², cos², sum readouts; proportion bar |
@@ -65,12 +65,13 @@ Carried over from the artifact unchanged:
 | History panel | Static chord/half-chord figure on the red field |
 | Waves | A, B, C, D sliders; three preset buttons (Plain sine, Make cosine, Tall and quick); period bracket |
 | Tangent field | Static fan of tangent lines on the blue field (64 lines below 700 px, 120 above) |
-| Derivative | Gap h and point x sliders; draggable second point; secant, limiting and error readouts; "Close the gap" animation (instant under reduced motion) that stops on slider input |
+| Derivative | Gap h and point x sliders; draggable second point; secant, limiting and error readouts; "Close the gap" animation (instant under reduced motion; restarts from h = 2.2 when h < 0.1) that stops only on `pointerdown` or `keydown` on the gap slider; slider `input` and the figure drag do not stop it |
 | Slope of sine | Point slider and drag; tangent above, cosine record below |
 | Integral | n and b sliders; drag the right edge; Left / Midpoint / Right rule buttons with `aria-pressed`; sum, exact and error readouts |
 | Fundamental theorem | Edge slider and drag; signed area shading; running total traces sine |
 | Series | Terms slider 1–10; band where the polynomial is within 0.01 of sine; degree and range readouts |
-| Lazy drawing | Figures draw when within 200 px of the viewport (`IntersectionObserver`) and redraw on resize (`ResizeObserver`) |
+| Drawing | Every figure draws at boot and redraws on resize (`ResizeObserver`). An `IntersectionObserver` (200 px margin) tracks which figures are near the viewport: an off-screen hero, squares or tangent figure skips angle redraws and catches up when it scrolls back in |
+| Drag | Mouse drags work anywhere on a figure's SVG; touch and pen drags only start on the handle (`.hit`/`.grab`) |
 | Practice | Six questions, three answers each; lock on answer; right/wrong marking; explanation; live score; Start over |
 | Sources | 15 sources; each in-text `<sup>` link gets a `title` and `aria-label` naming its source |
 | Theme | Light and dark via `light-dark()` and `data-theme`; hero and quiz bands force light |
@@ -110,27 +111,43 @@ Changes from the artifact, all chosen in the interview:
   - `index.html`: markup and MathML verbatim, minus the inline script.
   - `test/golden/`: recordings taken from the legacy page.
 - **Page oracle (D-002).** One jsdom harness boots both pages under the same stubs, installed
-  in `beforeParse` because the script runs during parsing: `ResizeObserver`;
-  `IntersectionObserver` that reports every figure visible, so the lazy draw is deterministic;
-  `clientWidth` on each SVG at three widths; `getBoundingClientRect`, `setPointerCapture` and a
-  `PointerEvent` fallback for drags; `matchMedia` (reduced motion on by default, so nothing
-  autoplays); manual `requestAnimationFrame` and `performance.now` for the hero animation and
-  "Close the gap"; `document.hidden`; a real URL. The TS page is bundled to one IIFE and inlined
+  in `beforeParse` because the script runs during parsing: `ResizeObserver`; a controllable
+  `IntersectionObserver` (all figures visible by default, and scenarios can scroll one out or
+  back in); `clientWidth` on each SVG from the per-figure width table below;
+  `getBoundingClientRect`, `setPointerCapture` and a `PointerEvent` fallback for drags;
+  `matchMedia` (reduced motion on by default, so nothing autoplays; read once at boot, so
+  animation scenarios boot with motion on); manual `requestAnimationFrame`,
+  `cancelAnimationFrame` and `performance.now`; a settable `document.hidden`; a real URL.
+  jsdom's `pretendToBeVisual` stays off, since it also changes `document.hidden` and installs
+  its own animation frames.
+- **Widths.** jsdom has no layout, so each figure's `clientWidth` comes from a table computed
+  from the CSS grid (`test/helpers/widths.ts`) for three viewports: 1280 px (hero 1152, `.ch`
+  figure column ≈ 635, chord ≈ 538, fan 1280), 600 px (single column: 540, fan 600) and 375 px
+  (≈ 338, fan 375). Boundary cases pin each narrow branch: hero at 619/620, radians at 459/460,
+  series labels at 460/461, fan at 699/700. The drag mappers read `clientWidth` too, so they use
+  the same table. The TS page is bundled to one IIFE and inlined
   with its CSS, so both pages run as classic scripts in jsdom's realm.
 - **What a snapshot records.** A normalized projection of `<body>`: text, `hidden`, `id`,
   `class`, `aria-*`, `role`, `title`, `href`, `disabled`, `data-*`, input `value`s, `output`
   text, each SVG's `viewBox`, CSSOM height and inner markup with attributes sorted. Inline
-  styles are recorded as sorted property maps. Each legacy `style="fill:var(--x)"` and the
-  `--ink` override are mapped to the class that replaces it, so both pages project to the same
-  thing (D-003).
-- **Scenarios.** Boot; hero angle at 0°, 50°, 89.5°, 90°, 90.5°, 180°, 270° and 360° (the
-  `T − 1e-6` clamp); hero, squares and tangent drags; Play, a fixed number of animation frames,
-  Pause; motion on versus reduced motion at boot; each slider at min, mid and max; the radians
-  drag wrap at both ends; each wave preset; derivative drag and "Close the gap" run to the end,
-  plus interrupted by slider input; each Riemann rule at small and large n; the theorem edge
-  past π/2 and 3π/2; series at 1, 4 and 10 terms; every quiz answer right and wrong, the score
-  line and Start over; source-link titles. Every scenario runs at three widths (desktop,
-  ~600 px, phone 343 px), because the narrow branches change markup.
+  styles are recorded as sorted property maps. `class` is compared as a set, because a
+  replacement fill class joins an existing one such as `h`. Each legacy `style="fill:var(--x)"`
+  and the `--ink` override are mapped to the class that replaces it, so both pages project to
+  the same thing (D-003).
+- **Scenarios.** Boot; hero angle at 0°, 50°, 89.5°, 90°, 90.5°, 135°, 180°, 225°, 270°,
+  315° and 360° (the `T − 1e-6` clamp; the middle quadrants exercise the squares figure's
+  label and polygon branches); hero, squares and tangent drags, by mouse anywhere and by touch
+  on and off the handle; Play, a fixed number of animation frames, Pause; play then a drag or
+  an angle-slider input, which pauses it; play with the hero scrolled out, then back in; play
+  with `document.hidden`; the squares and tangent figures scrolled out while the angle changes,
+  then scrolled back in; motion on versus reduced motion at boot; each slider at min, mid and
+  max; the radians drag wrap at both ends; each wave preset; derivative drag; "Close the gap"
+  (motion on) run to the end, interrupted by `pointerdown` and by `keydown` on the gap slider,
+  fought by a figure drag mid-run, and pressed again with h < 0.1 (restart from 2.2); "Close
+  the gap" under reduced motion (jumps to 0.01); each Riemann rule at small and large n; the
+  theorem edge past π/2 and 3π/2; series at 1, 4 and 10 terms; every quiz answer right and
+  wrong, the score line and Start over; source-link titles. Every scenario runs at the three
+  viewports, and the boundary widths run boot plus one input per affected figure.
 - **Lockstep and goldens (D-009).** The proof is a same-machine lockstep run, legacy against
   TS, compared exactly. The committed golden files quantize numbers to 9 significant digits,
   so they pass on any platform and work as an alarm for harness changes (traffic-jam D-009).
@@ -141,8 +158,9 @@ Changes from the artifact, all chosen in the interview:
 - **Bug fixes vs. the oracle (D-005).** If the port finds one, the fix gets a DECISIONS entry
   Evan confirms and its own unit test, and is kept out of the goldens.
 - **CSP guard.** A build-output test scans `dist/` for inline `<script>` or `<style>`, `style=`
-  and `on*=` attributes and `data:` URLs, and every rendered scenario is checked for `style`
-  attributes written as markup. Vite's `assetsInlineLimit` is `0`. jsdom does not enforce CSP,
+  and `on*=` attributes and `data:` URLs. The figure `draw()` markup strings must contain no
+  `style=`. In rendered scenarios the only `style` attribute allowed is `height` on a figure's
+  `<svg>` root, which is the CSSOM write (jsdom can't tell the two apart). Vite's `assetsInlineLimit` is `0`. jsdom does not enforce CSP,
   so this test is the check.
 - **CSS parity.** The built CSS keeps every legacy rule, including `light-dark()`, the
   `data-theme` overrides, both breakpoints and the reduced-motion rule. The replacement classes
