@@ -12,11 +12,11 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-R04 Switch `CLAUDE.md`/`AGENTS.md` toolchain rules from Python to TypeScript
 
 ## G1 · Scaffold
-- [ ] T-S01 pnpm + Vite + strict TS + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
-- [ ] T-S02 prek hooks: Biome, tsc, Vitest
-- [ ] T-S03 GitHub Actions CI (lint, typecheck, test, build); make `check` a required status on `main`
-- [ ] T-S04 `project.toml` `[commands]` to pnpm; `.gitignore` Python entries out, Node and `.wrangler/` in
-- [ ] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager`); Vite `assetsInlineLimit: 0`
+- [x] T-S01 pnpm + Vite + strict TS + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
+- [x] T-S02 prek hooks: Biome, tsc, Vitest
+- [~] T-S03 GitHub Actions CI (lint, typecheck, test, build); make `check` a required status on `main` once this group's PR merges (PR #1 carries no workflow, so requiring it earlier would block that PR)
+- [x] T-S04 `project.toml` `[commands]` to pnpm; `.gitignore` Python entries out, Node and `.wrangler/` in
+- [x] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager`); Vite `assetsInlineLimit: 0`
 
 ## G2 · Oracle
 - [ ] T-O01 Page harness and boot contract shared by legacy and TS: classic scripts in jsdom's realm (TS bundled to an inlined IIFE, CSS inlined); stubs in `beforeParse` (`ResizeObserver`, controllable `IntersectionObserver`, per-figure `clientWidth` table in `test/helpers/widths.ts`, `getBoundingClientRect`, `setPointerCapture`, `PointerEvent`, `matchMedia`, settable `document.hidden`, manual RAF/cAF and `performance.now`; `pretendToBeVisual` off); real URL. Test pins the file's SHA-256 and its one script block
