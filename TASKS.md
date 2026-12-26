@@ -26,10 +26,10 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-O05 Record goldens (quantized, D-009); legacy harness test asserts legacy matches its own goldens
 
 ## G3 · Pure core (test-first)
-- [ ] T-C01 `src/format.ts` (`f`, `n1`) cross-checked against legacy internals, incl. `−0.00` → `0.00` and the minus sign
-- [ ] T-C02 `src/svg.ts` primitives and colour table, cross-checked; coloured `X()` labels emit fill classes, not `style=`
-- [ ] T-C03 `src/math.ts`: `riemann`, `poly`, Taylor error range; unit tests against known values (midpoint beats left, `poly(1,x) = x`)
-- [ ] T-C04 `src/figures/*`: twelve pure `draw(state, w)` functions and drag mappers, keeping the original order of floating-point operations
+- [x] T-C01 `src/format.ts` (`f`, `n1`) cross-checked against legacy internals, incl. `−0.00` → `0.00` and the minus sign
+- [x] T-C02 `src/svg.ts` primitives and colour table, cross-checked; coloured `X()` labels emit fill classes, not `style=`
+- [x] T-C03 `src/math.ts`: `riemann`, `poly`, Taylor error range; unit tests against known values (midpoint beats left, `poly(1,x) = x`)
+- [x] T-C04 `src/figures/*`: twelve pure `draw(state, w)` functions and drag mappers, keeping the original order of floating-point operations
 
 ## G4 · UI (test-first, against goldens)
 - [ ] T-U01 `src/styles.css` verbatim plus replacement classes; `index.html` with markup and MathML verbatim, no inline script
