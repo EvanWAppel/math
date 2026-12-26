@@ -2,12 +2,12 @@
 
 The durable *why*. One entry per decision with a **real trade-off** — what was chosen, what was rejected, and why. Append-only; newest at the bottom. The agent drafts the entry; the human confirms it.
 
-## D-001 · 2026-12-25 · Rebuild in TypeScript with pnpm + Biome *(toolchain confirmed by Evan 2026-12-25; the rewrite itself drafted — awaiting Evan's confirmation)*
+## D-001 · 2026-12-25 · Rebuild in TypeScript with pnpm + Biome *(confirmed by Evan 2026-12-25; rewrite confirmed 2026-12-26)*
 **Chose:** a faithful rewrite to Vite + vanilla strict TypeScript, with pnpm, Vitest (jsdom), Biome, `tsc` and prek, the toolchain of traffic-jam, consumer-credit and macro-economics.
 **Rejected:** shipping the single-file artifact with light hardening; npm + ESLint (interior-design, power-mix); a UI framework (the page is SVG strings and plain DOM).
 **Why:** pure figure modules can be unit-tested, and the sibling ports share one toolchain. This overrides the portfolio's uv/pytest/ruff/ty defaults for this project only.
 
-## D-002 · 2026-12-25 · Golden master: journey snapshots of the legacy page *(drafted — awaiting Evan's confirmation)*
+## D-002 · 2026-12-25 · Golden master: journey snapshots of the legacy page *(confirmed by Evan 2026-12-26)*
 **Chose:** keep the artifact as `legacy/index.html`. Boot it in jsdom, drive it through fixed journeys at three widths, and snapshot what it renders. The TS page must match every snapshot.
 **Rejected:** unit tests against hand-computed expectations only; extracting a model to run in `node:vm` (there is no separate model, since every figure reads the DOM for its state).
 **Why:** "faithful" needs an oracle, and the page is deterministic once motion and observers are stubbed. Cost: jsdom needs layout, observer, pointer, `matchMedia` and animation-frame stubs, and the port must keep the original order of floating-point operations.
@@ -22,7 +22,7 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Rejected:** porting verbatim with no checklist (consumer-credit D-004).
 **Why:** a public maths lesson that cites dates (Hipparchus c. 140 BC, Aryabhata c. 500, Newton October 1666, Leibniz 1675, Archimedes c. 225 BC) and grades answers should be checked by a person once. Cost: the launch waits on Evan's pass.
 
-## D-005 · 2026-12-25 · Bugs the port finds: fix, log, keep out of the oracle *(drafted — awaiting Evan's confirmation)*
+## D-005 · 2026-12-25 · Bugs the port finds: fix, log, keep out of the oracle *(confirmed by Evan 2026-12-26)*
 **Chose:** each fix gets a DECISIONS entry Evan confirms and its own unit test, and is excluded from the goldens. No other changes to behaviour, copy or design.
 **Rejected:** bug-for-bug faithfulness with fixes deferred.
 **Why:** a crash or a visible glitch is not a behaviour worth keeping. Same rule as traffic-jam D-005 and macro-economics D-005.
@@ -42,12 +42,12 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Rejected:** keeping Google Fonts (interior-design).
 **Why:** it removes the only third-party request, so the CSP stays self-only apart from the analytics beacon. Cost: the font weights and styles must match what the Google Fonts URL asked for (Jost 400/500/600; STIX Two Text 400, 600 and 400 italic; STIX Two Math 400).
 
-## D-009 · 2026-12-25 · Exact lockstep, quantized golden files *(drafted — awaiting Evan's confirmation)*
+## D-009 · 2026-12-25 · Exact lockstep, quantized golden files *(confirmed by Evan 2026-12-26)*
 **Chose:** the proof of faithfulness is a lockstep run, TS against legacy on the same machine and compared exactly. The committed golden files quantize numbers to 9 significant digits, so they pass on any platform and serve as the alarm for harness changes.
 **Rejected:** exact committed goldens (traffic-jam's CI went red from a 1-ulp difference between macOS arm64 and ubuntu x64, its D-009).
 **Why:** most coordinates are already rounded to one decimal by `n1`, but readouts print up to three decimals from `sin`, `cos`, `tan` and `hypot`, and portability across V8 builds isn't guaranteed. Trade-off: a drift across a rounding boundary could still flip one golden; the lockstep stays exact either way.
 
-## D-010 · 2026-12-25 · Linear groups, CI as a required check *(drafted — awaiting Evan's confirmation)*
+## D-010 · 2026-12-25 · Linear groups, CI as a required check *(confirmed by Evan 2026-12-26)*
 **Chose:** one branch and PR per task group, a fresh-context review before each merge, and GitHub Actions (lint, typecheck, test, build) required on `main`.
 **Rejected:** fanning G3's twelve figure modules out to worktree subagents.
 **Why:** the figures share `src/svg.ts`, the snapshot harness and the colour classes, and each one is small. Parallel worktrees would mostly add merge work against a two-day deadline.
