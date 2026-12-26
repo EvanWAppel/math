@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Trigonometry and calculus</title>
+<meta name="claude:search" content="An interactive explainer that teaches trigonometry and calculus from one circle. Readers drag points and move sliders to explore radians, sine and cosine, tangent, waves, derivatives, integrals, the fundamental theorem and Taylor series, then answer practice questions. Bold yellow, red and blue flat geometry in the spirit of a mid-century textbook, with numbered citations. Also known as a visual math lesson, unit circle demo or explorable explanation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fff,#14130f);--ink:light-dark(#14130f,#f5f2e9);--soft:light-dark(#5b5850,#b5b0a2);--line:light-dark(#d9d6cc,#3c3a32);
+--red:light-dark(#d0261a,#ff705c);--blue:light-dark(#0b55b5,#74b2ff);--yel:#ffc917;--tint:light-dark(#fff0b8,#3a300d);--btint:light-dark(#cfe0f7,#1c3554);
+--sans:Jost,Futura,"Century Gothic",sans-serif;--serif:"STIX Two Text",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:var(--sans);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:21px;line-height:1.25;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+sup{line-height:0;font:500 13px var(--sans)}sup a{text-decoration:none;padding:4px 2px;border-bottom:2px solid var(--yel)}sup a:hover{background:var(--yel);color:#14130f}
+.field sup a,.hero sup a{border-color:currentColor}
+i,var{font-style:italic}.R{color:var(--red);font-weight:600}.B{color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+nav{background:#14130f;color:#fff;font:500 15px var(--sans);overflow-x:auto;z-index:5;scrollbar-width:none}
+nav div{display:flex;max-width:1240px;margin:auto}
+nav a{flex:none;text-decoration:none;padding:12px 14px;line-height:20px}nav a:first-child{padding-left:0}nav a:hover{color:var(--yel)}
+nav a:focus-visible{outline-color:var(--yel);outline-offset:-4px}
+nav{padding-inline:max(5vw,16px)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+
+.hero{color-scheme:light;background:var(--yel);color:var(--ink);padding-block:clamp(28px,4vw,56px) clamp(24px,3vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 6vw;align-items:end;margin-bottom:20px}
+.top p{margin:0}
+svg{display:block;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+svg text{font:500 15px var(--sans);fill:var(--ink)}
+svg .h{paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round}
+svg .m{font:italic 400 18px var(--serif)}
+.grab{fill:var(--ink);stroke:var(--paper);stroke-width:3;cursor:grab;touch-action:none}
+.hit{fill:transparent;cursor:grab;touch-action:none}.hit:hover+.grab{r:12px}
+.bar{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;gap:12px 28px;align-items:center;margin-top:14px}
+
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,80px);align-items:start}
+.ch h2{margin-bottom:.55em}
+.ch+.ch{margin-top:clamp(64px,9vw,136px)}
+.eq{margin:22px 0;padding:0;overflow-x:auto;overflow-y:hidden}
+math{font-family:"STIX Two Math","STIX Two Text",math;font-size:1.35em;width:fit-content;margin:0}
+.try{border-top:2px solid var(--ink);padding-top:12px;margin-top:22px}
+.try b{font:600 17px var(--sans)}
+.out{display:flex;flex-wrap:wrap;gap:8px 32px;margin:18px 0 6px}
+.out div{font:500 15px/1.3 var(--sans);color:var(--soft)}
+.out b{display:block;font:500 30px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.hero .out{margin:0}.hero .out div{color:var(--ink)}
+.hero .out div{min-width:76px}
+.out b.r{color:var(--red)}.out b.b{color:var(--blue)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 28px;margin-top:8px}
+label{font:500 15px var(--sans);display:block}
+label output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;display:block;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input::-moz-range-track{height:4px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:0;margin-top:-10px;box-shadow:0 0 0 4px var(--paper)}
+input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 0 0 4px var(--paper)}
+.hero input::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--yel)}.hero input::-moz-range-thumb{box-shadow:0 0 0 4px var(--yel)}
+button{font:500 16px var(--sans);min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:0;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero button{min-width:92px;background:var(--ink);color:#fff}
+
+.field{color:#fff}.field :focus-visible{outline-color:#fff}
+.red{background:#c62317}.blue{background:#0b4ea8}
+.field svg text{fill:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 6vw;align-items:center}
+.split h2{margin-bottom:.55em}.split p:last-child{margin:0}
+.blue{padding-bottom:0}.blue .split{align-items:start}#fan{margin:20px calc(-1*max(5vw,16px)) 0;width:calc(100% + 2*max(5vw,16px))}
+
+.quiz{color-scheme:light;background:var(--yel);color:var(--ink)}
+.qh{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end;margin-bottom:36px}
+.qh p{margin:0;font:500 20px var(--sans)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:44px clamp(28px,5vw,80px)}
+.q .btns button{padding-inline:14px}
+.q .btns .ok{background:var(--ink);color:#fff}.q .btns .no{background:none;color:var(--ink);text-decoration:line-through;text-decoration-thickness:2px}
+.q .btns button:disabled{cursor:default}.q .btns button:disabled:not(.ok):not(.no){background:none;color:var(--ink);opacity:.6}
+.why{margin:12px 0 0;min-height:3.2em}
+ol.src{columns:2;column-gap:6vw;padding-left:1.6em;margin:28px 0 0}
+.src li{break-inside:avoid;margin-bottom:14px;padding-left:6px;scroll-margin-top:80px}.src li::marker{font:600 16px var(--sans)}
+.src li:target{background:var(--tint)}
+.src span{color:var(--soft);display:block;font-size:16px}
+@media(max-width:820px){.ch,.split,.top{grid-template-columns:minmax(0,1fr)}ol.src{columns:1}.top{gap:12px}}
+@media(max-width:900px){.bar{grid-template-columns:auto minmax(0,1fr)}.bar .out{grid-column:1/-1;gap:8px 20px;order:3}.hero .out b{font-size:26px}.hero .out div{min-width:66px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="hero band" id="start"><div class="in">
+<div class="top"><h1>Trigonometry and calculus, drawn from one circle</h1>
+<p>Drag the black point. Its height above the center is the <span class="R">sine</span> of the angle and its sideways distance is the <span class="B">cosine</span>.<sup><a href="#s2">2</a></sup> Everything below, up to the fundamental theorem of calculus, comes from watching those two lengths change.</p></div>
+<svg id="hero" role="img" aria-label="A point on a unit circle beside the sine and cosine waves it traces"></svg>
+<div class="bar"><button id="play" type="button">Pause</button>
+<label>Angle<input type="range" id="theta" min="0" max="360" step="0.5" value="50"></label>
+<div class="out"><div>angle<b id="hd"></b></div><div>radians<b id="hr"></b></div><div>sine<b class="r" id="hs"></b></div><div>cosine<b class="b" id="hc"></b></div></div></div>
+</div></header>
+
+<nav aria-label="Sections"><div><a href="#radians">Radians</a><a href="#sine">Sine and cosine</a><a href="#tangent">Tangent</a><a href="#waves">Waves</a><a href="#derivative">Derivative</a><a href="#slope">Slope of sine</a><a href="#integral">Integral</a><a href="#theorem">Fundamental theorem</a><a href="#series">Series</a><a href="#practice">Practice</a><a href="#sources">Sources</a></div></nav>
+
+<main>
+<div class="band"><div class="in">
+<section class="ch" id="radians"><div>
+<h2>A radian is the radius, bent around the rim</h2>
+<p>Take a string as long as the radius and lay it along the edge of the circle. The angle it covers is one radian. In textbook words, one radian is the central angle whose arc equals the radius in length.<sup><a href="#s1">1</a></sup></p>
+<p>The rim is 2π radii long, so a full turn is 2π radians, or about 6.28.<sup><a href="#s1">1</a></sup> Six strings fit, with a little left over.</p>
+<p>A radian is therefore a ratio of two lengths, arc over radius.<sup><a href="#s1">1</a></sup> That gives the arc length formula with nothing extra to remember:</p>
+<div class="eq"><math><mi>s</mi><mo>=</mo><mi>r</mi><mi>θ</mi></math></div>
+<p class="try"><b>Try it.</b> Lay down exactly three strings. How far short of the half turn do you stop? That gap is π − 3, about 0.14.</p>
+</div><div><svg id="rad" role="img" aria-label="Radius lengths laid around a circle and unrolled into a line"></svg>
+<div class="ctl"><label>Arc length, in radii<output id="ro"></output><input type="range" id="rr" min="0" max="6.2832" step="0.01" value="3"></label></div></div></section>
+
+<section class="ch" id="sine"><div>
+<h2>Sine and cosine are the two legs of one triangle</h2>
+<p>On a circle of radius 1, walk an arc of length <i>t</i> from the right-hand side. Where you stop, the <i>x</i>-value is <span class="B">cos <i>t</i></span> and the <i>y</i>-value is <span class="R">sin <i>t</i></span>.<sup><a href="#s2">2</a></sup></p>
+<p>Those two lengths meet at a right angle, and the radius closes the triangle. Pythagoras then says the squares built on the legs fill the square built on the radius, which has area 1:</p>
+<div class="eq"><math><msup><mi>sin</mi><mn>2</mn></msup><mi>t</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>t</mi><mo>=</mo><mn>1</mn></math></div>
+<p>This is the Pythagorean identity, and it holds for every real number <i>t</i>.<sup><a href="#s2">2</a></sup></p>
+<p class="try"><b>Try it.</b> Find the angle where the red and blue squares match. Each must be ½, so each side is √½, about 0.707.</p>
+</div><div><svg id="sq" role="img" aria-label="Squares on the sine leg, cosine leg and radius"></svg>
+<div class="out"><div>red square, sin²<b class="r" id="q1"></b></div><div>blue square, cos²<b class="b" id="q2"></b></div><div>together<b id="q3"></b></div></div>
+<div class="ctl"><label>Angle<output id="so"></output><input type="range" id="t2" min="0" max="360" step="0.5" value="50"></label></div></div></section>
+
+<section class="ch" id="tangent"><div>
+<h2>Tangent is the steepness of the radius</h2>
+<p>Tangent is the ratio of the <i>y</i>-value to the <i>x</i>-value of the point on the circle.<sup><a href="#s3">3</a></sup> Rise over run is also how you measure a slope, so tan <i>θ</i> is simply how steep the radius is.</p>
+<div class="eq"><math><mi>tan</mi><mspace width=".17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mspace width=".17em"/><mi>θ</mi></mrow><mrow><mi>cos</mi><mspace width=".17em"/><mi>θ</mi></mrow></mfrac></math></div>
+<p>To see it as a length, stand a wall against the circle at <i>x</i> = 1 and extend the radius until it hits. A run of 1 makes the rise equal to the slope.</p>
+<p>At 90° the run is zero. The ratio has no value there, since it is only defined when <i>x</i> is not 0.<sup><a href="#s3">3</a></sup> The other three functions are reciprocals: secant of cosine, cosecant of sine, cotangent of tangent.<sup><a href="#s3">3</a></sup></p>
+<p class="try"><b>Try it.</b> Creep up on 90° from below, then step past it. The hit point runs off the top and comes back from the bottom.</p>
+</div><div><svg id="tan" role="img" aria-label="The radius extended to a vertical line, marking the tangent"></svg>
+<div class="out"><div>rise, sin θ<b class="r" id="t1"></b></div><div>run, cos θ<b class="b" id="tc"></b></div><div>slope, tan θ<b id="tt"></b></div></div>
+<div class="ctl"><label>Angle<output id="to"></output><input type="range" id="t3" min="0" max="360" step="0.5" value="50"></label></div></div></section>
+</div></div>
+
+<section class="field red band"><div class="in split"><div>
+<h2>Sine got its name from a mistranslation</h2>
+<p>Hipparchus made the first known table of chords around 140 BC. Around the year 500, Aryabhata tabulated half-chords instead, which are sines in all but name, and he called them <i>jya</i>.<sup><a href="#s5">5</a></sup></p>
+<p>Arabic writers copied the sound as <i>jiba</i>, a word with no meaning of its own. It was later read as <i>jaib</i>, “fold”, and European translators put that into Latin as <i>sinus</i>, also “fold”.<sup><a href="#s5">5</a></sup></p>
+</div><svg id="chord" role="img" aria-label="A chord of a circle, with its upper half marked as the sine"></svg></div></section>
+
+<div class="band"><div class="in">
+<section class="ch" id="waves"><div>
+<h2>Four numbers shape every wave</h2>
+<p>Unroll the circle and the height of the point draws a wave. Any curve with this shape is called sinusoidal,<sup><a href="#s4">4</a></sup> and four numbers set it:</p>
+<div class="eq"><math><mi>y</mi><mo>=</mo><mi>A</mi><mspace width=".17em"/><mi>sin</mi><mo stretchy="false">(</mo><mi>B</mi><mi>x</mi><mo>−</mo><mi>C</mi><mo stretchy="false">)</mo><mo>+</mo><mi>D</mi></math></div>
+<p><i>A</i> is the stretch: the amplitude |<i>A</i>| is the height above the midline.<sup><a href="#s4">4</a></sup> <i>B</i> is the pace: one full cycle takes 2π/|<i>B</i>|.<sup><a href="#s4">4</a></sup> <i>C</i> slides the wave sideways, by <i>C</i>/<i>B</i>.<sup><a href="#s4">4</a></sup> <i>D</i> lifts the midline to <i>y</i> = <i>D</i>.<sup><a href="#s4">4</a></sup></p>
+<p class="try"><b>Try it.</b> Press “Make cosine”. Cosine is the sine wave shifted a quarter turn, which is why the two curves look like twins.</p>
+</div><div><svg id="wave" role="img" aria-label="An adjustable sine wave with amplitude, midline and period marked"></svg>
+<div class="ctl"><label>A, amplitude<output id="oA"></output><input type="range" id="wA" min="0.2" max="2.5" step="0.1" value="1.6"></label>
+<label>B, pace<output id="oB"></output><input type="range" id="wB" min="0.5" max="4" step="0.1" value="1.5"></label>
+<label>C, shift<output id="oC"></output><input type="range" id="wC" min="-3.14" max="3.14" step="0.01" value="1"></label>
+<label>D, midline<output id="oD"></output><input type="range" id="wD" min="-1" max="1" step="0.1" value="0.5"></label></div>
+<div class="btns"><button type="button" data-w="1,1,0,0">Plain sine</button><button type="button" data-w="1,1,-1.57,0">Make cosine</button><button type="button" data-w="2,3,0,0">Tall and quick</button></div></div></section>
+</div></div>
+
+<section class="field blue band"><div class="in"><div class="split"><h2>Calculus asks two questions about a curve: how steep, and how much</h2>
+<p>Every line below touches the sine wave at one point and matches its slope there. The wave itself is not drawn. The lines alone reveal it, and that is the idea to hold on to: know the slope everywhere, plus one starting height, and you know the curve.</p></div></div>
+<svg id="fan" role="img" aria-label="Many tangent lines whose envelope forms a sine wave"></svg></section>
+
+<div class="band"><div class="in">
+<section class="ch" id="derivative"><div>
+<h2>A derivative is the slope you get when the gap closes</h2>
+<p>Slope needs two points, but a curve has a different steepness at every one. So take two points a gap <i>h</i> apart, draw the line through them, and shrink the gap. The slope of that secant line is a difference quotient.<sup><a href="#s6">6</a></sup></p>
+<p>When the slopes settle on one value, that limit is the slope of the tangent line, and it is named the derivative.<sup><a href="#s6">6</a></sup></p>
+<div class="eq"><math display="block"><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mspace width=".25em"/><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow></math></div>
+<p>It measures the instantaneous rate of change. If <i>f</i> is your position, the derivative is your velocity.<sup><a href="#s7">7</a></sup></p>
+<p class="try"><b>Try it.</b> Set <i>h</i> to 0.01. The two points look like one, yet the slope is still perfectly well behaved.</p>
+</div><div><svg id="sec" role="img" aria-label="A secant line through two points of the sine curve"></svg>
+<div class="out"><div>secant slope<b id="k1"></b></div><div>limiting slope<b class="b" id="k2"></b></div><div>still off by<b id="k3"></b></div></div>
+<div class="ctl"><label>Gap h<output id="oh"></output><input type="range" id="gh" min="0.01" max="2.5" step="0.01" value="1.6"></label>
+<label>Point x<output id="ox"></output><input type="range" id="gx" min="0" max="6.28" step="0.01" value="0.6"></label></div>
+<div class="btns"><button type="button" id="shrink">Close the gap</button></div></div></section>
+
+<section class="ch" id="slope"><div>
+<h2>The slope of sine is cosine</h2>
+<p>Slide along the wave and write down the slope at every point. The record you make is the <span class="B">cosine</span> curve.<sup><a href="#s8">8</a></sup></p>
+<div class="eq"><math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width=".2em"/><mi>sin</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mi>cos</mi><mspace width=".17em"/><mi>x</mi></math></div>
+<div class="eq"><math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width=".2em"/><mi>cos</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mo>−</mo><mi>sin</mi><mspace width=".17em"/><mi>x</mi></math></div>
+<p>The circle shows why. Take a tiny step along the rim. You move at right angles to the radius, so the fraction of your step that goes upward is cos <i>x</i>, and the fraction that goes sideways is −sin <i>x</i>. The algebraic proof rests on the same picture, through the limit of sin <i>h</i>/<i>h</i>, which is 1.<sup><a href="#s8">8</a></sup></p>
+<p>That limit is 1 only because the angle is in radians. Keep going and the fourth derivative of sine is sine again.<sup><a href="#s8">8</a></sup></p>
+<p class="try"><b>Try it.</b> Stop at the top of the wave. The tangent is flat, and the blue curve crosses zero.</p>
+</div><div><svg id="slo" role="img" aria-label="Sine with its tangent line above, the slope recorded below"></svg>
+<div class="ctl"><label>Point x<output id="oy"></output><input type="range" id="sx" min="0" max="6.28" step="0.01" value="2.5"></label></div></div></section>
+
+<section class="ch" id="integral"><div>
+<h2>An integral is a sum of slivers</h2>
+<p>To measure the area under a curve, cover it with thin rectangles and add them up. The definite integral is the limit of that sum as the number of rectangles grows without end, whenever the limit exists.<sup><a href="#s9">9</a></sup></p>
+<div class="eq"><math display="block"><mrow><msubsup><mo largeop="true">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width=".17em"/><mi>d</mi><mi>x</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>Δ</mi><mi>x</mi></mrow></math></div>
+<p>Area below the axis counts as negative, so the result is a net signed area, which can be positive, negative or zero.<sup><a href="#s10">10</a></sup></p>
+<p>The idea is old. Archimedes used the method of exhaustion around 225 BC to find the area of a segment of a parabola.<sup><a href="#s12">12</a></sup></p>
+<p class="try"><b>Try it.</b> Keep <i>n</i> small and switch from left to midpoint. The overshoot and undershoot nearly cancel, so the answer improves for free.</p>
+</div><div><svg id="rie" role="img" aria-label="Rectangles approximating the area under cosine"></svg>
+<div class="out"><div>sum of rectangles<b class="b" id="r1"></b></div><div>exact area<b id="r2"></b></div><div>still off by<b id="r3"></b></div></div>
+<div class="ctl"><label>Rectangles n<output id="on"></output><input type="range" id="rn" min="1" max="80" step="1" value="8"></label>
+<label>Right edge b<output id="ob"></output><input type="range" id="rb" min="0.1" max="6.28" step="0.01" value="1.57"></label></div>
+<div class="btns" id="rule"><button type="button" data-m="0" aria-pressed="true">Left</button><button type="button" data-m="0.5" aria-pressed="false">Midpoint</button><button type="button" data-m="1" aria-pressed="false">Right</button></div></div></section>
+
+<section class="ch" id="theorem"><div>
+<h2>Slope and area undo each other</h2>
+<p>Sweep out the area under <span class="B">cosine</span> and plot the running total. The total traces <span class="R">sine</span>, the very curve whose slope was cosine. This is the fundamental theorem of calculus, and it links differentiation with integration.<sup><a href="#s11">11</a></sup></p>
+<p>Part 1 says the running total of a continuous function grows at a rate equal to that function.<sup><a href="#s11">11</a></sup> Move the edge right by a sliver and you add a strip as tall as the curve is right there. Part 2 turns that into a shortcut, evaluating a definite integral from an antiderivative <i>F</i>:<sup><a href="#s10">10</a></sup></p>
+<div class="eq"><math display="block"><mrow><msubsup><mo largeop="true">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width=".17em"/><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></div>
+<p>Newton gave the first clear statement of the theorem in a tract of October 1666. Leibniz, working with sums and differences, gave us <i>dx</i> and had settled on the ∫ sign by 1675.<sup><a href="#s12">12</a></sup></p>
+<p class="try"><b>Try it.</b> Push the edge past π/2. Cosine dips below the axis, the area starts to shrink, and sine turns downhill.</p>
+</div><div><svg id="ftc" role="img" aria-label="Area under cosine above, its running total tracing sine below"></svg>
+<div class="ctl"><label>Right edge x<output id="oz"></output><input type="range" id="fx" min="0" max="6.28" step="0.01" value="1.1"></label></div></div></section>
+
+<section class="ch" id="series"><div>
+<h2>Sine can be rebuilt from its slopes at a single point</h2>
+<p>At <i>x</i> = 0, sine and its derivatives run 0, 1, 0, −1 and repeat. A Taylor polynomial is built to match a function near a chosen value,<sup><a href="#s13">13</a></sup> and centered at 0 it is called a Maclaurin polynomial.<sup><a href="#s14">14</a></sup> For sine it gives:<sup><a href="#s15">15</a></sup></p>
+<div class="eq"><math><mi>sin</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mrow><mn>3</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mn>5</mn></msup><mrow><mn>5</mn><mo>!</mo></mrow></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>7</mn></msup><mrow><mn>7</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mo>⋯</mo></math></div>
+<p>Each new term holds the polynomial to the wave a little longer. With all of them, the series equals sine for every real <i>x</i>.<sup><a href="#s13">13</a></sup></p>
+<p class="try"><b>Try it.</b> Start with one term. The line <i>y</i> = <i>x</i> is the tangent at 0, which is why sin <i>x</i> ≈ <i>x</i> works for small angles.</p>
+</div><div><svg id="tay" role="img" aria-label="A Taylor polynomial hugging the sine curve"></svg>
+<div class="out"><div>degree<b id="y1"></b></div><div>within 0.01 of sine up to |x| =<b class="r" id="y2"></b></div></div>
+<div class="ctl"><label>Number of terms<output id="ot"></output><input type="range" id="tn" min="1" max="10" step="1" value="4"></label></div></div></section>
+</div></div>
+</main>
+
+<section class="quiz band" id="practice"><div class="in"><div class="qh"><h2>Practice</h2><p id="score" aria-live="polite"></p></div><div class="qs" id="qs"></div>
+<div class="btns" style="margin-top:36px"><button type="button" id="again">Start over</button></div></div></section>
+
+<section class="band" id="sources"><div class="in"><h2>Sources</h2>
+<p style="margin-top:20px">Numbered marks in the text lead here. Explanations without a mark are this page’s own reasoning, and every number in a figure is calculated live in your browser.</p>
+<ol class="src">
+<li id="s1">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-1-angles">“5.1 Angles”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Radians and arc length</span></li>
+<li id="s2">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions">“5.2 Unit Circle: Sine and Cosine Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Definitions of sine and cosine, Pythagorean identity</span></li>
+<li id="s3">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-3-the-other-trigonometric-functions">“5.3 The Other Trigonometric Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Tangent and the reciprocal functions</span></li>
+<li id="s4">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/6-1-graphs-of-the-sine-and-cosine-functions">“6.1 Graphs of the Sine and Cosine Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Amplitude, period, phase shift, midline</span></li>
+<li id="s5">O’Connor, J. J. and Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/">“The trigonometric functions”</a>, MacTutor, University of St Andrews.<span>Chord tables and the word “sine”</span></li>
+<li id="s6">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative">“3.1 Defining the Derivative”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Secants, tangents and the derivative</span></li>
+<li id="s7">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-key-concepts">“Chapter 3 Key Concepts”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Instantaneous rate of change, velocity</span></li>
+<li id="s8">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions">“3.5 Derivatives of Trigonometric Functions”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Derivatives of sine and cosine, and their cycle of four</span></li>
+<li id="s9">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral">“5.2 The Definite Integral”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>The integral as a limit of sums</span></li>
+<li id="s10">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-key-concepts">“Chapter 5 Key Concepts”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Net signed area, fundamental theorem part 2</span></li>
+<li id="s11">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">“5.3 The Fundamental Theorem of Calculus”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Fundamental theorem part 1</span></li>
+<li id="s12">O’Connor, J. J. and Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">“A history of the calculus”</a>, MacTutor, University of St Andrews.<span>Archimedes, Newton and Leibniz</span></li>
+<li id="s13">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-key-concepts">“Chapter 6 Key Concepts”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>Taylor polynomials, convergence for sine</span></li>
+<li id="s14">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series">“6.3 Taylor and Maclaurin Series”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>Definition of a Maclaurin polynomial</span></li>
+<li id="s15">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series">“6.4 Working with Taylor Series”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>The series for sine</span></li>
+</ol></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),{sin,cos,tan,PI,abs,sign,min,max,round,hypot,atan2,floor}=Math,T=2*PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const f=(v,d=2)=>{const s=v.toFixed(d);return (+s===0?(0).toFixed(d):s).replace('-','−')};
+const val=i=>+$(i).value;
+// ---- drawing helpers: every function returns an SVG string
+const C={r:'var(--red)',b:'var(--blue)',y:'var(--yel)',k:'var(--ink)',g:'var(--line)',s:'var(--soft)',p:'var(--paper)',w:'#fff',t:'var(--tint)',bt:'var(--btint)'};
+const n1=v=>(+v).toFixed(1);
+const L=(x1,y1,x2,y2,c='k',w=2,x='')=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${C[c]}" stroke-width="${w}" ${x}/>`;
+const O=(x,y,r,fill='none',st='none',w=2)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(max(0,r))}" fill="${C[fill]||fill}" stroke="${C[st]||st}" stroke-width="${w}"/>`;
+const G=(pts,fill,st='none',w=2,x='')=>`<polygon points="${pts.map(p=>p.map(n1).join()).join(' ')}" fill="${C[fill]||fill}" stroke="${C[st]||st}" stroke-width="${w}" ${x}/>`;
+const X=(x,y,s,a='start',cls='',c='')=>`<text x="${n1(x)}" y="${n1(y)}" text-anchor="${a}" class="${cls}" ${c?`style="fill:${C[c]}"`:''}>${s}</text>`;
+const Q=(fn,a,b,sx,sy,c,w=3,x='')=>{let d='';const N=160;for(let i=0;i<=N;i++){const t=a+(b-a)*i/N;d+=(i?'L':'M')+n1(sx(t))+' '+n1(max(-900,min(1800,sy(fn(t)))))}return `<path d="${d}" fill="none" stroke="${C[c]}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`};
+const area=(fn,a,b,sx,sy,c,x='')=>{let d=`M${n1(sx(a))} ${n1(sy(0))}`;for(let i=0;i<=120;i++){const t=a+(b-a)*i/120;d+=`L${n1(sx(t))} ${n1(sy(fn(t)))}`}return `<path d="${d}L${n1(sx(b))} ${n1(sy(0))}Z" fill="${C[c]}" ${x}/>`};
+const wedge=(x,y,r,a,c)=>a>=T-.001?O(x,y,r,c):`<path d="M${x} ${y}L${x+r} ${y}A${r} ${r} 0 ${a>PI?1:0} 0 ${n1(x+r*cos(a))} ${n1(y-r*sin(a))}Z" fill="${C[c]}"/>`;
+const piX=(sx,y,w,h)=>[['π/2',PI/2],['π',PI],['3π/2',1.5*PI],['2π',T]].map(([s,v])=>L(sx(v),y-4,sx(v),y+4,'k',2)+(h?'':X(sx(v)-(v>6?2:0),y+21,s,v>6?'end':'middle','','s'))).join('');
+
+// ---- figures: draw(w) -> [height, markup, handle position or null]; drag(x,y) maps pointer to state
+const figs={};
+function fig(id,draw,drag){const el=$(id);el.innerHTML='<g></g>'+(drag?'<circle class="hit" r="26"/><circle class="grab" r="10"/>':'');
+ const o=figs[id]={draw(){const w=el.clientWidth;if(!w)return;const [h,m,g]=draw(w);el.style.height=h+'px';el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.firstChild.innerHTML=m;
+  if(g)for(const c of el.querySelectorAll('.hit,.grab')){c.setAttribute('cx',n1(g[0]));c.setAttribute('cy',n1(g[1]))}}};
+ if(drag){let on=0;const mv=e=>{const b=el.getBoundingClientRect();stop();drag(e.clientX-b.left,e.clientY-b.top)};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.matches('.hit,.grab'))return;on=1;el.setPointerCapture(e.pointerId);e.preventDefault();mv(e)});
+  el.addEventListener('pointermove',e=>on&&mv(e));for(const k of['pointerup','pointercancel'])el.addEventListener(k,()=>on=0)}
+ return o}
+const put=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const clampX=v=>max(0,min(6.28,v));
+
+let th=50*PI/180,playing=!calm,geo={};
+const setTh=a=>{th=((a%T)+T)%T;const d=th*180/PI;for(const i of['theta','t2','t3'])$(i).value=d;trig()};
+const angleFrom=k=>(x,y)=>setTh(atan2(geo[k].y-y,x-geo[k].x));
+
+fig('hero',w=>{const nar=w<620,R=nar?w*.18:min(w*.17,190),cx=R+(nar?8:14),cy=R+22,h=2*R+(nar?56:60),x0=cx+R+(nar?26:70),x1=w-(nar?6:12),s=sin(th),c=cos(th),px=cx+R*c,py=cy-R*s,sx=t=>x0+(x1-x0)*t/T,sy=v=>cy-R*v;geo.hero={x:cx,y:cy};
+ const lw=nar?5:8;
+ return[h,O(cx,cy,R,'p')+wedge(cx,cy,R*.34,th,'y')+G([[cx,cy],[px,cy],[px,py]],'t')+
+ wedge(cx,cy,R*.26,th,'k')+L(cx-R,cy,cx+R,cy,'k',1)+L(cx,cy-R,cx,cy+R,'k',1)+
+ area(sin,0,th,sx,sy,'p')+L(x0,cy,x1,cy,'k',1.5)+piX(sx,cy,w,1)+
+ (nar?[['π',PI],['2π',T]]:[['π/2',PI/2],['π',PI],['3π/2',1.5*PI],['2π',T]]).map(([q,v])=>X(sx(v),cy+R+(nar?24:26),q,v>6?'end':'middle')).join('')+
+ Q(cos,0,T,sx,sy,'b',nar?2:3)+Q(sin,0,T,sx,sy,'r',nar?3:5)+
+ L(px,py,sx(th),py,'k',1.5,'stroke-dasharray="3 5"')+
+ L(cx,cy,px,cy,'b',lw)+L(px,cy,px,py,'r',lw)+L(cx,cy,px,py,'k',nar?3:4)+O(cx,cy,R,'none','k',nar?2:3)+
+ L(sx(th),cy,sx(th),py,'r',lw)+O(sx(th),py,nar?5:8,'r')+O(sx(th),sy(c),nar?4:6,'b')+
+ (nar?'':X(sx(PI*.5),sy(1)-9,'sine','middle','','r')+X(sx(PI)-2,sy(-1)-24,'cosine','middle','','b')),[px,py]]},angleFrom('hero'));
+
+fig('rad',w=>{const nar=w<460,R=min(w*.3,190),cx=w/2,cy=R+30,t=val('rr'),lw=nar?14:20,y=2*R+92,x0=8,x1=w-8,sx=v=>x0+(x1-x0)*v/T;let a='',b='';
+ for(let i=0;i<=floor(t)&&i<7;i++){const e=min(t,i+1),big=0;if(e-i<.004)continue;const c=i%2?'k':'y',P=v=>`${n1(cx+R*cos(v))} ${n1(cy-R*sin(v))}`;
+  a+=`<path d="M${P(i)}A${n1(R)} ${n1(R)} 0 ${big} 0 ${P(e)}" fill="none" stroke="${C[c]}" stroke-width="${lw}"/>`;b+=L(sx(i),y,sx(e),y,c,lw);
+  if(e-i>.5){const m=(i+e)/2;a+=X(cx+(R-lw/2-16)*cos(m),cy-(R-lw/2-16)*sin(m)+5,i+1,'middle')}}
+ const px=cx+R*cos(t),py=cy-R*sin(t);geo.rad={x:cx,y:cy};
+ return[y+48,wedge(cx,cy,R*.62,t,'t')+O(cx,cy,R,'none','g',2)+a+L(cx,cy,cx+R,cy,'k',3)+L(cx,cy,px,py,'k',3)+X(cx+R*.45,cy+(t>5.4?-8:20),'r','middle','m')+
+ L(x0,y,x1,y,'g',2)+b+[['0',0],['π',PI],['2π',T]].map(([q,v])=>L(sx(v),y+lw/2,sx(v),y+lw/2+8,'k',2)+X(sx(v),y+lw/2+25,q,v?v>6?'end':'middle':'start')).join('')+X(sx(PI),y-lw/2-12,'the same arc, unrolled','middle','','s'),[px,py]]},
+ (x,y)=>{let a=atan2(geo.rad.y-y,x-geo.rad.x);if(a<0)a+=T;const o=val('rr');if(o>5&&a<1.2)a=T;if(o<1.2&&a>5)a=0;put('rr',a)});
+
+fig('sq',w=>{const h=min(w*.86,540),U=h/2.95,cx=w/2,cy=h/2,s=sin(th),c=cos(th),p=(x,y)=>[cx+U*x,cy-U*y],k=(c*s>=0?1:-1),ss=s<0?-1:1,cs=c<0?-1:1;geo.sq={x:cx,y:cy};
+ const y=h+16,bx=8,bw=w-16;
+ return[h+72,O(cx,cy,U,'none','g',2)+G([p(0,0),p(c,s),p(c-s*k,s+c*k),p(-s*k,c*k)],'y')+G([p(0,0),p(c,0),p(c,-ss*abs(c)),p(0,-ss*abs(c))],'b')+G([p(c,0),p(c,s),p(c+cs*abs(s),s),p(c+cs*abs(s),0)],'r')+G([p(0,0),p(c,0),p(c,s)],'p','k',4,'stroke-linejoin="round"')+
+ (abs(s)>.3?X(...p(c+cs*abs(s)/2,s/2-.03),'sin²','middle','','p'):'')+(abs(c)>.3?X(...p(c/2,-ss*abs(c)/2-.03),'cos²','middle','','p'):'')+`<g style="--ink:#14130f">${X(...p((c-s*k)/2,(s+c*k)/2-.03),'1','middle')}</g>`+
+ `<rect x="${bx}" y="${y}" width="${n1(bw*s*s)}" height="26" fill="${C.r}"/><rect x="${n1(bx+bw*s*s)}" y="${y}" width="${n1(bw*c*c)}" height="26" fill="${C.b}"/>`+X(bx,y+46,'0','start','','s')+X(w-8,y+46,'1','end','','s'),p(c,s)]},angleFrom('sq'));
+
+fig('tan',w=>{const h=min(w*.86,520),U=min(h/4.4,w/3.4),cx=w*.42,cy=h/2,s=sin(th),c=cos(th),t=tan(th),p=(x,y)=>[cx+U*x,cy-U*y],ok=abs(c)>.004,lim=h/2/U,ty=max(-lim-1,min(lim+1,t)),far=ok&&abs(t)>lim-.15;geo.tan={x:cx,y:cy};
+ return[h,L(cx+U,0,cx+U,h,'g',3)+O(cx,cy,U,'none','k',2)+L(0,cy,w,cy,'g',1.5)+(ok?G([p(0,0),p(1,0),p(1,t)],'t')+L(...p(0,0),...p(1,t),'k',1.5,'stroke-dasharray="4 5"')+(c<0?L(...p(0,0),...p(c,s),'k',1.5):'')+L(cx+U,cy,cx+U,cy-U*ty,'y',10)+(far?'':O(...p(1,t),6,'k')):'')+
+ L(cx,cy,...p(c,0),'b',7)+L(...p(c,0),...p(c,s),'r',7)+L(cx,cy,...p(c,s),'k',4)+
+ X(cx+U+16,ok?max(24,min(h-14,cy-U*t/2+5)):cy-20,ok?'tan θ = '+(far?f(t,1):f(t)):'no value','start')+X(cx+U+16,h-6>cy+30&&t>-1.2||!ok?h-8:18,'wall at x = 1','start','','s'),p(c,s)]},angleFrom('tan'));
+
+fig('chord',w=>{const h=min(w*.8,430),R=h*.43,cx=w*.44,cy=h/2,a=.9,x=cx+R*cos(a),y=R*sin(a);
+ return[h,O(cx,cy,R,'none','w',2)+`<path d="M${n1(x)} ${n1(cy-y)}A${n1(R)} ${n1(R)} 0 0 1 ${n1(x)} ${n1(cy+y)}Z" fill="#ffffff2e"/>`+L(cx,cy,x,cy-y,'w',2)+L(cx,cy,x,cy+y,'w',2)+L(cx,cy,x,cy,'w',2,'stroke-dasharray="4 5"')+L(x,cy,x,cy+y,'w',4)+L(x,cy-y,x,cy,'y',12)+
+ X(cx+R*.985+12,cy-R*.5,'half-chord,','start')+X(cx+R*.985+12,cy-R*.5+20,'the sine','start')+L(x+8,cy-R*.52,cx+R*.985+8,cy-R*.52,'w',1.5)+X(cx+R*.985+12,cy+R*.5,'full chord','start')+L(x+4,cy+R*.47,cx+R*.985+8,cy+R*.48,'w',1.5)]});
+
+fig('wave',w=>{const h=min(420,max(280,w*.6)),A=val('wA'),B=val('wB'),Cc=val('wC'),D=val('wD'),x0=6,x1=w-6,M=4*PI,sx=v=>x0+(x1-x0)*v/M,sy=v=>h/2-v*(h/2-12)/3.6,g=x=>A*sin(B*x-Cc)+D;
+ let p=(Cc/B+PI/2/B)%(T/B);if(p<0)p+=T/B;const q=p+T/B,top=sy(D+A);
+ return[h,L(x0,sy(0),x1,sy(0),'g',2)+[1,2,3,4].map(i=>L(sx(i*PI),sy(0)-4,sx(i*PI),sy(0)+4,'k',2)+X(sx(i*PI),h-4,i>1?i+'π':'π',i>3?'end':'middle','','s')).join('')+Q(sin,0,M,sx,sy,'g',2)+area(x=>g(x)-D,0,M,sx,v=>sy(v+D),'t')+L(x0,sy(D),x1,sy(D),'k',1.5,'stroke-dasharray="4 5"')+Q(g,0,M,sx,sy,'r',5)+
+ L(sx(p),sy(D),sx(p),top,'k',3)+(q<=M?L(sx(p),top-12,sx(q),top-12,'k',2)+L(sx(p),top-17,sx(p),top-7,'k',2)+L(sx(q),top-17,sx(q),top-7,'k',2)+X((sx(p)+sx(q))/2,top-20,'period '+f(T/B),'middle'):X(sx(p)+8,top-10,'period '+f(T/B)))+X(sx(p)+7,(sy(D)+top)/2+5,'A')]});
+
+fig('fan',w=>{const h=max(220,min(440,w*.34)),U=h/3.6,m=h/2,k=w/U;let o='';const N=w<700?64:120;for(let i=0;i<=N;i++){const a=-1+(k+2)*i/N,y=sin(a),s=cos(a);const at=x=>m-U*(y+s*(x-a));o+=`<line x1="0" y1="${n1(at(0))}" x2="${w}" y2="${n1(at(k))}" stroke="#fff" stroke-width="1" opacity=".6"/>`}return[h,o]});
+
+fig('sec',w=>{const h=min(430,max(290,w*.62)),x=val('gx'),d=val('gh'),x0=-.4,x1=9,U=w/(x1-x0),sx=v=>(v-x0)*U,k=min(U*1.5,h/3.4),sy=v=>h/2-v*k,y=sin(x),y2=sin(x+d),m=(y2-y)/d,ln=(s,c,wd,e='')=>L(sx(x0),sy(y+s*(x0-x)),sx(x1),sy(y+s*(x1-x)),c,wd,e);geo.sec={sx:v=>v/U+x0};
+ return[h,L(0,sy(0),w,sy(0),'g',2)+Q(sin,x0,x1,sx,sy,'r',5)+ln(cos(x),'b',2.5,'stroke-dasharray="6 6"')+(d>.08?G([[sx(x),sy(y)],[sx(x+d),sy(y)],[sx(x+d),sy(y2)]],'t')+L(sx(x),sy(y),sx(x+d),sy(y),'k',2)+L(sx(x+d),sy(y),sx(x+d),sy(y2),'k',2):'')+ln(m,'k',3)+O(sx(x),sy(y),8,'p','k',3)+
+ (d*U>26?X(sx(x+d/2),sy(y)+(y2>y?20:-9),'h','middle','m'):'')+X(sx(2.5*PI),sy(1)-14,'sin x','middle','m','r'),[sx(x+d),sy(y2)]]},(x)=>put('gh',max(.01,min(2.5,geo.sec.sx(x)-val('gx')))));
+
+const pair=(w,top,bot)=>{const H=min(230,max(160,w*.34)),k=H/2.7,sx=v=>10+(w-20)*v/T,a=H/2,b=H*1.5+34;return{H,sx,s1:v=>a-k*v,s2:v=>b-k*v,h:H*2+44,ax:L(10,a,w-10,a,'g',2)+L(10,b,w-10,b,'g',2)+piX(sx,b,w,1)+piX(sx,a,w,1)+[['π/2',PI/2],['π',PI],['3π/2',1.5*PI],['2π',T]].map(([q,v])=>X(sx(v),H*2+40,q,v>6?'end':'middle','','s')).join('')}};
+const xdrag=(id)=>x=>put(id,clampX((x-10)/($(id==='sx'?'slo':'ftc').clientWidth-20)*T));
+fig('slo',w=>{const p=pair(w),x=val('sx'),m=cos(x),y=sin(x),k=p.s1(0)-p.s1(1),ux=(w-20)/T,l=min(w*.17,120)/hypot(ux,k*m),dx=l;
+ return[p.h,p.ax+Q(sin,0,T,p.sx,p.s1,'r',5)+L(p.sx(x-dx),p.s1(y-m*dx),p.sx(x+dx),p.s1(y+m*dx),'k',4)+L(p.sx(x),p.s1(y),p.sx(x),p.s2(m),'k',1.5,'stroke-dasharray="3 5"')+Q(cos,0,T,p.sx,p.s2,'g',2)+(x>.01?Q(cos,0,x,p.sx,p.s2,'b',5):'')+L(p.sx(x),p.s2(0),p.sx(x),p.s2(m),'b',5)+O(p.sx(x),p.s2(m),8,'b')+
+ X(w-10,p.s1(1)+4,'height, sin x = '+f(y),'end','h','r')+X(w/2,p.s2(1)+4,'slope = '+f(m),'middle','h','b'),[p.sx(x),p.s1(y)]]},xdrag('sx'));
+
+let rule=0;
+const riemann=(n,b,m)=>{let t=0;for(let i=0;i<n;i++)t+=cos(b*(i+m)/n);return t*b/n};
+fig('rie',w=>{const h=min(400,max(260,w*.56)),b=val('rb'),n=val('rn'),sx=v=>10+(w-20)*v/T,sy=v=>h/2-6-v*(h/2-26);let o='';for(let i=0;i<n;i++){const v=cos(b*(i+rule)/n),x=sx(b*i/n),W=sx(b*(i+1)/n)-x;o+=`<rect x="${n1(x)}" y="${n1(min(sy(0),sy(v)))}" width="${n1(W)}" height="${n1(abs(sy(v)-sy(0)))}" fill="${v<0?C.bt:C.b}" stroke="${v<0?C.b:C.p}" stroke-width="${n>40?.5:1.5}"/>`}
+ return[h,L(10,sy(0),w-10,sy(0),'g',2)+o+Q(cos,0,T,sx,sy,'k',4)+[['π',PI],['2π',T]].map(([q,v])=>X(sx(v),h-4,q,v>6?'end':'middle','','s')).join('')+X(w-10,sy(1)-8,'cos x','end','m')+(b>2.1?X(sx(min(b,4.7)/2+.785),sy(-.3)+0,'','middle'):'')+L(sx(b),sy(1),sx(b),sy(-1),'k',1.5,'stroke-dasharray="3 5"'),[sx(b),sy(0)]]},x=>put('rb',max(.1,clampX((x-10)/($('rie').clientWidth-20)*T))));
+
+fig('ftc',w=>{const p=pair(w),x=val('fx'),y=sin(x);
+ return[p.h,p.ax+area(cos,0,min(x,PI/2),p.sx,p.s1,'b')+(x>PI/2?area(cos,PI/2,min(x,1.5*PI),p.sx,p.s1,'bt'):'')+(x>1.5*PI?area(cos,1.5*PI,x,p.sx,p.s1,'b'):'')+Q(cos,0,T,p.sx,p.s1,'b',4)+L(p.sx(x),p.s1(cos(x)),p.sx(x),p.s2(y),'k',1.5,'stroke-dasharray="3 5"')+Q(sin,0,T,p.sx,p.s2,'g',2)+(x>.01?Q(sin,0,x,p.sx,p.s2,'r',5):'')+L(p.sx(x),p.s2(0),p.sx(x),p.s2(y),'r',5)+O(p.sx(x),p.s2(y),8,'r')+
+ X(w/2,p.s1(1)+4,'height, cos x = '+f(cos(x)),'middle','h','b')+X(w-10,p.s2(1)+4,'area so far = '+f(y),'end','h','r'),[p.sx(x),p.s1(cos(x))]]},xdrag('fx'));
+
+const poly=(n,x)=>{let t=x,s=x;for(let k=1;k<n;k++){t*=-x*x/(2*k*(2*k+1));s+=t}return s};
+fig('tay',w=>{const h=min(380,max(260,w*.55)),n=val('tn'),M=4*PI,sx=v=>w/2+(w/2-6)*v/M,sy=v=>h/2-v*h/5.4;let e=0;while(e<M&&abs(poly(n,e)-sin(e))<=.01)e+=.005;geo.e=e;
+ return[h,`<rect x="${n1(sx(-e))}" y="0" width="${n1(sx(e)-sx(-e))}" height="${h}" fill="${C.t}"/>`+L(0,sy(0),w,sy(0),'g',2)+L(w/2,0,w/2,h,'g',2)+[-3,-2,-1,1,2,3].map(i=>L(sx(i*PI),sy(0)-4,sx(i*PI),sy(0)+4,'k',2)+(w>460||abs(i)==2?X(sx(i*PI),h-6,(i<0?'−':'')+(abs(i)>1?abs(i):'')+'π','middle','','s'):'')).join('')+Q(sin,-M,M,sx,sy,'r',8)+Q(x=>poly(n,x),-M,M,sx,sy,'k',3)]});
+
+// ---- readouts and wiring
+function trig(){const s=sin(th),c=cos(th),d=f(th*180/PI,0)+'°';$('hd').textContent=d;$('hr').textContent=f(th);$('hs').textContent=f(s);$('hc').textContent=f(c);$('q1').textContent=f(s*s,3);$('q2').textContent=f(c*c,3);$('q3').textContent='1.000';$('so').textContent=$('to').textContent=d;$('t1').textContent=f(s);$('tc').textContent=f(c);$('tt').textContent=abs(c)<.004?'none':f(tan(th));for(const k of['hero','sq','tan'])if(vis.has(k))figs[k].draw()}
+const up={
+ rad(){const t=val('rr');$('ro').textContent=f(t)+' = '+f(t*180/PI,0)+'°'},
+ wave(){for(const k of'ABCD')$('o'+k).textContent=f(val('w'+k),k==='C'?2:1)},
+ sec(){const x=val('gx'),h=val('gh'),m=(sin(x+h)-sin(x))/h;$('oh').textContent=f(h);$('ox').textContent=f(x);$('k1').textContent=f(m,3);$('k2').textContent=f(cos(x),3);$('k3').textContent=f(abs(m-cos(x)),3)},
+ slo(){$('oy').textContent=f(val('sx'))},ftc(){$('oz').textContent=f(val('fx'))},
+ rie(){const n=val('rn'),b=val('rb'),r=riemann(n,b,rule);$('on').textContent=n;$('ob').textContent=f(b);$('r1').textContent=f(r,3);$('r2').textContent=f(sin(b),3);$('r3').textContent=f(abs(r-sin(b)),3)},
+ tay(){const n=val('tn');$('ot').textContent=n;$('y1').textContent=2*n-1;$('y2').textContent=f(geo.e,1)}};
+const go=k=>{figs[k].draw();up[k]?.()};
+const own={rr:'rad',wA:'wave',wB:'wave',wC:'wave',wD:'wave',gx:'sec',gh:'sec',sx:'slo',rn:'rie',rb:'rie',fx:'ftc',tn:'tay'};
+for(const i in own)$(i).addEventListener('input',()=>go(own[i]));
+for(const i of['theta','t2','t3'])$(i).addEventListener('input',e=>{const v=+e.target.value;stop();setTh(v>=360?T-1e-6:v*PI/180)});
+for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>b.dataset.w.split(',').forEach((v,i)=>put('w'+'ABCD'[i],v));
+for(const b of $('rule').children)b.onclick=()=>{rule=+b.dataset.m;for(const c of $('rule').children)c.setAttribute('aria-pressed',c===b);go('rie')};
+let shr=0;$('shrink').onclick=()=>{cancelAnimationFrame(shr);if(calm)return put('gh',.01);if(val('gh')<.1)put('gh',2.2);const st=()=>{const h=val('gh');put('gh',max(.01,h*.965-.002));if(val('gh')>.011)shr=requestAnimationFrame(st)};st()};
+for(const k of['pointerdown','keydown'])$('gh').addEventListener(k,()=>cancelAnimationFrame(shr));
+
+const vis=new Set(['hero']);
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){vis.add(e.target.id);go(e.target.id)}else vis.delete(e.target.id)}},{rootMargin:'200px'});
+const ro=new ResizeObserver(es=>es.forEach(e=>go(e.target.id)));
+for(const k in figs){go(k);seen.observe($(k));ro.observe($(k))}
+
+function stop(){if(playing){playing=false;$('play').textContent='Play'}}
+let last=0;const tick=t=>{if(!playing)return;const d=min(50,t-last);last=t;if(vis.has('hero')&&!document.hidden)setTh(th+d*.00045);requestAnimationFrame(tick)};
+const start=()=>{playing=true;$('play').textContent='Pause';last=performance.now();requestAnimationFrame(tick)};
+$('play').onclick=()=>playing?stop():start();
+trig();if(playing)start();else $('play').textContent='Play';
+
+// ---- practice
+const qz=[
+['How many degrees is π/3 radians?',['30°','60°','120°'],1,'π radians is a half turn, 180°. A third of that is 60°.'],
+['If sin θ = 0.6 and θ is between 0° and 90°, what is cos θ?',['0.4','0.64','0.8'],2,'The squares must add to 1. 1 − 0.36 = 0.64, and its square root is 0.8.'],
+['What is the period of y = 3 sin(4x)?',['π/2','4','8π'],0,'The period is 2π/4, which is π/2. The 3 changes only the height.'],
+['What is the slope of y = sin x at x = π?',['0','1','−1'],2,'The slope is cos π, which is −1. The wave crosses the axis going down.'],
+['What is the area under cos x from 0 to π/2?',['1','π/2','0'],0,'An antiderivative of cosine is sine, and sin(π/2) − sin 0 = 1.'],
+['Over one full turn, from 0 to 2π, what is the integral of cos x?',['2π','4','0'],2,'Sine starts and ends at 0. The area below the axis cancels the area above it.']];
+let ans=Array(qz.length).fill(null);
+const quiz=()=>{$('qs').innerHTML=qz.map(([q,o,k,y],i)=>`<div class="q"><h3>${q}</h3><div class="btns">${o.map((t,j)=>`<button type="button" id="q${i}-${j}" data-q="${i}" data-a="${j}" ${ans[i]!==null?'disabled':''} class="${ans[i]===null?'':j===k?'ok':j===ans[i]?'no':''}">${t}</button>`).join('')}</div><p class="why" role="status">${ans[i]===null?'':(ans[i]===k?'Right. ':'Not quite. ')+y}</p></div>`).join('');
+ const d=ans.filter(a=>a!==null).length,r=ans.filter((a,i)=>a===qz[i][2]).length;$('score').textContent=d?`${r} right of ${d} answered`:`${qz.length} questions, no calculator needed`};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ans[b.dataset.q]=+b.dataset.a;quiz();save()};
+$('again').onclick=()=>{ans.fill(null);quiz();save()};
+for(const a of document.querySelectorAll('sup a')){const s=document.querySelector(a.getAttribute('href')+' a');a.title=s.textContent;a.setAttribute('aria-label','Source '+a.textContent+': '+s.textContent)}
+
+// ---- keep the reader's place when a new version loads
+const save=()=>window.claude?.hot?.snapshot?.(()=>({ans,rule,v:Object.keys(own).map(i=>[i,$(i).value]),th}));
+document.addEventListener('input',e=>e.isTrusted&&save());
+const back=d=>{if(d?.ans?.length===qz.length){ans=d.ans;for(const [i,v] of d.v||[])if(own[i])put(i,v);[...$('rule').children].find(b=>+b.dataset.m===d.rule)?.click();if(d.th!=null)setTh(d.th)}quiz()};
+quiz();window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
+}</script></body></html>
