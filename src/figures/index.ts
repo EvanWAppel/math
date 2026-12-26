@@ -18,7 +18,7 @@ export interface Figure {
 }
 
 /** In legacy's declaration order, which is also its first-draw order. */
-export const FIGURES: Record<string, Figure> = {
+const MODULES = {
   hero,
   rad,
   sq,
@@ -32,3 +32,6 @@ export const FIGURES: Record<string, Figure> = {
   ftc,
   tay,
 };
+
+export type FigureId = keyof typeof MODULES;
+export const FIGURES: Record<FigureId, Figure> = MODULES;

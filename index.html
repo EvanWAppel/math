@@ -1,10 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Trigonometry and calculus</title>
-    <script type="module" src="/src/main.ts"></script>
-  </head>
-  <body></body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Trigonometry and calculus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<script type="module" src="/src/main.ts"></script>
+</head><body>
+
+<header class="hero band" id="start"><div class="in">
+<div class="top"><h1>Trigonometry and calculus, drawn from one circle</h1>
+<p>Drag the black point. Its height above the center is the <span class="R">sine</span> of the angle and its sideways distance is the <span class="B">cosine</span>.<sup><a href="#s2">2</a></sup> Everything below, up to the fundamental theorem of calculus, comes from watching those two lengths change.</p></div>
+<svg id="hero" role="img" aria-label="A point on a unit circle beside the sine and cosine waves it traces"></svg>
+<div class="bar"><button id="play" type="button">Pause</button>
+<label>Angle<input type="range" id="theta" min="0" max="360" step="0.5" value="50"></label>
+<div class="out"><div>angle<b id="hd"></b></div><div>radians<b id="hr"></b></div><div>sine<b class="r" id="hs"></b></div><div>cosine<b class="b" id="hc"></b></div></div></div>
+</div></header>
+
+<nav aria-label="Sections"><div><a href="#radians">Radians</a><a href="#sine">Sine and cosine</a><a href="#tangent">Tangent</a><a href="#waves">Waves</a><a href="#derivative">Derivative</a><a href="#slope">Slope of sine</a><a href="#integral">Integral</a><a href="#theorem">Fundamental theorem</a><a href="#series">Series</a><a href="#practice">Practice</a><a href="#sources">Sources</a></div></nav>
+
+<main>
+<div class="band"><div class="in">
+<section class="ch" id="radians"><div>
+<h2>A radian is the radius, bent around the rim</h2>
+<p>Take a string as long as the radius and lay it along the edge of the circle. The angle it covers is one radian. In textbook words, one radian is the central angle whose arc equals the radius in length.<sup><a href="#s1">1</a></sup></p>
+<p>The rim is 2π radii long, so a full turn is 2π radians, or about 6.28.<sup><a href="#s1">1</a></sup> Six strings fit, with a little left over.</p>
+<p>A radian is therefore a ratio of two lengths, arc over radius.<sup><a href="#s1">1</a></sup> That gives the arc length formula with nothing extra to remember:</p>
+<div class="eq"><math><mi>s</mi><mo>=</mo><mi>r</mi><mi>θ</mi></math></div>
+<p class="try"><b>Try it.</b> Lay down exactly three strings. How far short of the half turn do you stop? That gap is π − 3, about 0.14.</p>
+</div><div><svg id="rad" role="img" aria-label="Radius lengths laid around a circle and unrolled into a line"></svg>
+<div class="ctl"><label>Arc length, in radii<output id="ro"></output><input type="range" id="rr" min="0" max="6.2832" step="0.01" value="3"></label></div></div></section>
+
+<section class="ch" id="sine"><div>
+<h2>Sine and cosine are the two legs of one triangle</h2>
+<p>On a circle of radius 1, walk an arc of length <i>t</i> from the right-hand side. Where you stop, the <i>x</i>-value is <span class="B">cos <i>t</i></span> and the <i>y</i>-value is <span class="R">sin <i>t</i></span>.<sup><a href="#s2">2</a></sup></p>
+<p>Those two lengths meet at a right angle, and the radius closes the triangle. Pythagoras then says the squares built on the legs fill the square built on the radius, which has area 1:</p>
+<div class="eq"><math><msup><mi>sin</mi><mn>2</mn></msup><mi>t</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>t</mi><mo>=</mo><mn>1</mn></math></div>
+<p>This is the Pythagorean identity, and it holds for every real number <i>t</i>.<sup><a href="#s2">2</a></sup></p>
+<p class="try"><b>Try it.</b> Find the angle where the red and blue squares match. Each must be ½, so each side is √½, about 0.707.</p>
+</div><div><svg id="sq" role="img" aria-label="Squares on the sine leg, cosine leg and radius"></svg>
+<div class="out"><div>red square, sin²<b class="r" id="q1"></b></div><div>blue square, cos²<b class="b" id="q2"></b></div><div>together<b id="q3"></b></div></div>
+<div class="ctl"><label>Angle<output id="so"></output><input type="range" id="t2" min="0" max="360" step="0.5" value="50"></label></div></div></section>
+
+<section class="ch" id="tangent"><div>
+<h2>Tangent is the steepness of the radius</h2>
+<p>Tangent is the ratio of the <i>y</i>-value to the <i>x</i>-value of the point on the circle.<sup><a href="#s3">3</a></sup> Rise over run is also how you measure a slope, so tan <i>θ</i> is simply how steep the radius is.</p>
+<div class="eq"><math><mi>tan</mi><mspace width=".17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mspace width=".17em"/><mi>θ</mi></mrow><mrow><mi>cos</mi><mspace width=".17em"/><mi>θ</mi></mrow></mfrac></math></div>
+<p>To see it as a length, stand a wall against the circle at <i>x</i> = 1 and extend the radius until it hits. A run of 1 makes the rise equal to the slope.</p>
+<p>At 90° the run is zero. The ratio has no value there, since it is only defined when <i>x</i> is not 0.<sup><a href="#s3">3</a></sup> The other three functions are reciprocals: secant of cosine, cosecant of sine, cotangent of tangent.<sup><a href="#s3">3</a></sup></p>
+<p class="try"><b>Try it.</b> Creep up on 90° from below, then step past it. The hit point runs off the top and comes back from the bottom.</p>
+</div><div><svg id="tan" role="img" aria-label="The radius extended to a vertical line, marking the tangent"></svg>
+<div class="out"><div>rise, sin θ<b class="r" id="t1"></b></div><div>run, cos θ<b class="b" id="tc"></b></div><div>slope, tan θ<b id="tt"></b></div></div>
+<div class="ctl"><label>Angle<output id="to"></output><input type="range" id="t3" min="0" max="360" step="0.5" value="50"></label></div></div></section>
+</div></div>
+
+<section class="field red band"><div class="in split"><div>
+<h2>Sine got its name from a mistranslation</h2>
+<p>Hipparchus made the first known table of chords around 140 BC. Around the year 500, Aryabhata tabulated half-chords instead, which are sines in all but name, and he called them <i>jya</i>.<sup><a href="#s5">5</a></sup></p>
+<p>Arabic writers copied the sound as <i>jiba</i>, a word with no meaning of its own. It was later read as <i>jaib</i>, “fold”, and European translators put that into Latin as <i>sinus</i>, also “fold”.<sup><a href="#s5">5</a></sup></p>
+</div><svg id="chord" role="img" aria-label="A chord of a circle, with its upper half marked as the sine"></svg></div></section>
+
+<div class="band"><div class="in">
+<section class="ch" id="waves"><div>
+<h2>Four numbers shape every wave</h2>
+<p>Unroll the circle and the height of the point draws a wave. Any curve with this shape is called sinusoidal,<sup><a href="#s4">4</a></sup> and four numbers set it:</p>
+<div class="eq"><math><mi>y</mi><mo>=</mo><mi>A</mi><mspace width=".17em"/><mi>sin</mi><mo stretchy="false">(</mo><mi>B</mi><mi>x</mi><mo>−</mo><mi>C</mi><mo stretchy="false">)</mo><mo>+</mo><mi>D</mi></math></div>
+<p><i>A</i> is the stretch: the amplitude |<i>A</i>| is the height above the midline.<sup><a href="#s4">4</a></sup> <i>B</i> is the pace: one full cycle takes 2π/|<i>B</i>|.<sup><a href="#s4">4</a></sup> <i>C</i> slides the wave sideways, by <i>C</i>/<i>B</i>.<sup><a href="#s4">4</a></sup> <i>D</i> lifts the midline to <i>y</i> = <i>D</i>.<sup><a href="#s4">4</a></sup></p>
+<p class="try"><b>Try it.</b> Press “Make cosine”. Cosine is the sine wave shifted a quarter turn, which is why the two curves look like twins.</p>
+</div><div><svg id="wave" role="img" aria-label="An adjustable sine wave with amplitude, midline and period marked"></svg>
+<div class="ctl"><label>A, amplitude<output id="oA"></output><input type="range" id="wA" min="0.2" max="2.5" step="0.1" value="1.6"></label>
+<label>B, pace<output id="oB"></output><input type="range" id="wB" min="0.5" max="4" step="0.1" value="1.5"></label>
+<label>C, shift<output id="oC"></output><input type="range" id="wC" min="-3.14" max="3.14" step="0.01" value="1"></label>
+<label>D, midline<output id="oD"></output><input type="range" id="wD" min="-1" max="1" step="0.1" value="0.5"></label></div>
+<div class="btns"><button type="button" data-w="1,1,0,0">Plain sine</button><button type="button" data-w="1,1,-1.57,0">Make cosine</button><button type="button" data-w="2,3,0,0">Tall and quick</button></div></div></section>
+</div></div>
+
+<section class="field blue band"><div class="in"><div class="split"><h2>Calculus asks two questions about a curve: how steep, and how much</h2>
+<p>Every line below touches the sine wave at one point and matches its slope there. The wave itself is not drawn. The lines alone reveal it, and that is the idea to hold on to: know the slope everywhere, plus one starting height, and you know the curve.</p></div></div>
+<svg id="fan" role="img" aria-label="Many tangent lines whose envelope forms a sine wave"></svg></section>
+
+<div class="band"><div class="in">
+<section class="ch" id="derivative"><div>
+<h2>A derivative is the slope you get when the gap closes</h2>
+<p>Slope needs two points, but a curve has a different steepness at every one. So take two points a gap <i>h</i> apart, draw the line through them, and shrink the gap. The slope of that secant line is a difference quotient.<sup><a href="#s6">6</a></sup></p>
+<p>When the slopes settle on one value, that limit is the slope of the tangent line, and it is named the derivative.<sup><a href="#s6">6</a></sup></p>
+<div class="eq"><math display="block"><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mspace width=".25em"/><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow></math></div>
+<p>It measures the instantaneous rate of change. If <i>f</i> is your position, the derivative is your velocity.<sup><a href="#s7">7</a></sup></p>
+<p class="try"><b>Try it.</b> Set <i>h</i> to 0.01. The two points look like one, yet the slope is still perfectly well behaved.</p>
+</div><div><svg id="sec" role="img" aria-label="A secant line through two points of the sine curve"></svg>
+<div class="out"><div>secant slope<b id="k1"></b></div><div>limiting slope<b class="b" id="k2"></b></div><div>still off by<b id="k3"></b></div></div>
+<div class="ctl"><label>Gap h<output id="oh"></output><input type="range" id="gh" min="0.01" max="2.5" step="0.01" value="1.6"></label>
+<label>Point x<output id="ox"></output><input type="range" id="gx" min="0" max="6.28" step="0.01" value="0.6"></label></div>
+<div class="btns"><button type="button" id="shrink">Close the gap</button></div></div></section>
+
+<section class="ch" id="slope"><div>
+<h2>The slope of sine is cosine</h2>
+<p>Slide along the wave and write down the slope at every point. The record you make is the <span class="B">cosine</span> curve.<sup><a href="#s8">8</a></sup></p>
+<div class="eq"><math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width=".2em"/><mi>sin</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mi>cos</mi><mspace width=".17em"/><mi>x</mi></math></div>
+<div class="eq"><math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width=".2em"/><mi>cos</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mo>−</mo><mi>sin</mi><mspace width=".17em"/><mi>x</mi></math></div>
+<p>The circle shows why. Take a tiny step along the rim. You move at right angles to the radius, so the fraction of your step that goes upward is cos <i>x</i>, and the fraction that goes sideways is −sin <i>x</i>. The algebraic proof rests on the same picture, through the limit of sin <i>h</i>/<i>h</i>, which is 1.<sup><a href="#s8">8</a></sup></p>
+<p>That limit is 1 only because the angle is in radians. Keep going and the fourth derivative of sine is sine again.<sup><a href="#s8">8</a></sup></p>
+<p class="try"><b>Try it.</b> Stop at the top of the wave. The tangent is flat, and the blue curve crosses zero.</p>
+</div><div><svg id="slo" role="img" aria-label="Sine with its tangent line above, the slope recorded below"></svg>
+<div class="ctl"><label>Point x<output id="oy"></output><input type="range" id="sx" min="0" max="6.28" step="0.01" value="2.5"></label></div></div></section>
+
+<section class="ch" id="integral"><div>
+<h2>An integral is a sum of slivers</h2>
+<p>To measure the area under a curve, cover it with thin rectangles and add them up. The definite integral is the limit of that sum as the number of rectangles grows without end, whenever the limit exists.<sup><a href="#s9">9</a></sup></p>
+<div class="eq"><math display="block"><mrow><msubsup><mo largeop="true">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width=".17em"/><mi>d</mi><mi>x</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>Δ</mi><mi>x</mi></mrow></math></div>
+<p>Area below the axis counts as negative, so the result is a net signed area, which can be positive, negative or zero.<sup><a href="#s10">10</a></sup></p>
+<p>The idea is old. Archimedes used the method of exhaustion around 225 BC to find the area of a segment of a parabola.<sup><a href="#s12">12</a></sup></p>
+<p class="try"><b>Try it.</b> Keep <i>n</i> small and switch from left to midpoint. The overshoot and undershoot nearly cancel, so the answer improves for free.</p>
+</div><div><svg id="rie" role="img" aria-label="Rectangles approximating the area under cosine"></svg>
+<div class="out"><div>sum of rectangles<b class="b" id="r1"></b></div><div>exact area<b id="r2"></b></div><div>still off by<b id="r3"></b></div></div>
+<div class="ctl"><label>Rectangles n<output id="on"></output><input type="range" id="rn" min="1" max="80" step="1" value="8"></label>
+<label>Right edge b<output id="ob"></output><input type="range" id="rb" min="0.1" max="6.28" step="0.01" value="1.57"></label></div>
+<div class="btns" id="rule"><button type="button" data-m="0" aria-pressed="true">Left</button><button type="button" data-m="0.5" aria-pressed="false">Midpoint</button><button type="button" data-m="1" aria-pressed="false">Right</button></div></div></section>
+
+<section class="ch" id="theorem"><div>
+<h2>Slope and area undo each other</h2>
+<p>Sweep out the area under <span class="B">cosine</span> and plot the running total. The total traces <span class="R">sine</span>, the very curve whose slope was cosine. This is the fundamental theorem of calculus, and it links differentiation with integration.<sup><a href="#s11">11</a></sup></p>
+<p>Part 1 says the running total of a continuous function grows at a rate equal to that function.<sup><a href="#s11">11</a></sup> Move the edge right by a sliver and you add a strip as tall as the curve is right there. Part 2 turns that into a shortcut, evaluating a definite integral from an antiderivative <i>F</i>:<sup><a href="#s10">10</a></sup></p>
+<div class="eq"><math display="block"><mrow><msubsup><mo largeop="true">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width=".17em"/><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></div>
+<p>Newton gave the first clear statement of the theorem in a tract of October 1666. Leibniz, working with sums and differences, gave us <i>dx</i> and had settled on the ∫ sign by 1675.<sup><a href="#s12">12</a></sup></p>
+<p class="try"><b>Try it.</b> Push the edge past π/2. Cosine dips below the axis, the area starts to shrink, and sine turns downhill.</p>
+</div><div><svg id="ftc" role="img" aria-label="Area under cosine above, its running total tracing sine below"></svg>
+<div class="ctl"><label>Right edge x<output id="oz"></output><input type="range" id="fx" min="0" max="6.28" step="0.01" value="1.1"></label></div></div></section>
+
+<section class="ch" id="series"><div>
+<h2>Sine can be rebuilt from its slopes at a single point</h2>
+<p>At <i>x</i> = 0, sine and its derivatives run 0, 1, 0, −1 and repeat. A Taylor polynomial is built to match a function near a chosen value,<sup><a href="#s13">13</a></sup> and centered at 0 it is called a Maclaurin polynomial.<sup><a href="#s14">14</a></sup> For sine it gives:<sup><a href="#s15">15</a></sup></p>
+<div class="eq"><math><mi>sin</mi><mspace width=".17em"/><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mrow><mn>3</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mn>5</mn></msup><mrow><mn>5</mn><mo>!</mo></mrow></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>7</mn></msup><mrow><mn>7</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mo>⋯</mo></math></div>
+<p>Each new term holds the polynomial to the wave a little longer. With all of them, the series equals sine for every real <i>x</i>.<sup><a href="#s13">13</a></sup></p>
+<p class="try"><b>Try it.</b> Start with one term. The line <i>y</i> = <i>x</i> is the tangent at 0, which is why sin <i>x</i> ≈ <i>x</i> works for small angles.</p>
+</div><div><svg id="tay" role="img" aria-label="A Taylor polynomial hugging the sine curve"></svg>
+<div class="out"><div>degree<b id="y1"></b></div><div>within 0.01 of sine up to |x| =<b class="r" id="y2"></b></div></div>
+<div class="ctl"><label>Number of terms<output id="ot"></output><input type="range" id="tn" min="1" max="10" step="1" value="4"></label></div></div></section>
+</div></div>
+</main>
+
+<section class="quiz band" id="practice"><div class="in"><div class="qh"><h2>Practice</h2><p id="score" aria-live="polite"></p></div><div class="qs" id="qs"></div>
+<div class="btns mt-36"><button type="button" id="again">Start over</button></div></div></section>
+
+<section class="band" id="sources"><div class="in"><h2>Sources</h2>
+<p class="mt-20">Numbered marks in the text lead here. Explanations without a mark are this page’s own reasoning, and every number in a figure is calculated live in your browser.</p>
+<ol class="src">
+<li id="s1">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-1-angles">“5.1 Angles”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Radians and arc length</span></li>
+<li id="s2">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions">“5.2 Unit Circle: Sine and Cosine Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Definitions of sine and cosine, Pythagorean identity</span></li>
+<li id="s3">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/5-3-the-other-trigonometric-functions">“5.3 The Other Trigonometric Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Tangent and the reciprocal functions</span></li>
+<li id="s4">Abramson, J. <a href="https://openstax.org/books/precalculus-2e/pages/6-1-graphs-of-the-sine-and-cosine-functions">“6.1 Graphs of the Sine and Cosine Functions”</a>, <i>Precalculus 2e</i>, OpenStax.<span>Amplitude, period, phase shift, midline</span></li>
+<li id="s5">O’Connor, J. J. and Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/">“The trigonometric functions”</a>, MacTutor, University of St Andrews.<span>Chord tables and the word “sine”</span></li>
+<li id="s6">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative">“3.1 Defining the Derivative”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Secants, tangents and the derivative</span></li>
+<li id="s7">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-key-concepts">“Chapter 3 Key Concepts”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Instantaneous rate of change, velocity</span></li>
+<li id="s8">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions">“3.5 Derivatives of Trigonometric Functions”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Derivatives of sine and cosine, and their cycle of four</span></li>
+<li id="s9">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral">“5.2 The Definite Integral”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>The integral as a limit of sums</span></li>
+<li id="s10">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-key-concepts">“Chapter 5 Key Concepts”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Net signed area, fundamental theorem part 2</span></li>
+<li id="s11">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">“5.3 The Fundamental Theorem of Calculus”</a>, <i>Calculus Volume 1</i>, OpenStax.<span>Fundamental theorem part 1</span></li>
+<li id="s12">O’Connor, J. J. and Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">“A history of the calculus”</a>, MacTutor, University of St Andrews.<span>Archimedes, Newton and Leibniz</span></li>
+<li id="s13">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-key-concepts">“Chapter 6 Key Concepts”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>Taylor polynomials, convergence for sine</span></li>
+<li id="s14">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series">“6.3 Taylor and Maclaurin Series”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>Definition of a Maclaurin polynomial</span></li>
+<li id="s15">Strang, G. and Herman, E. <a href="https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series">“6.4 Working with Taylor Series”</a>, <i>Calculus Volume 2</i>, OpenStax.<span>The series for sine</span></li>
+</ol></div></section>
+
+</body></html>

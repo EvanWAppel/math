@@ -32,13 +32,13 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-C04 `src/figures/*`: twelve pure `draw(state, w)` functions and drag mappers, keeping the original order of floating-point operations
 
 ## G4 · UI (test-first, against goldens)
-- [ ] T-U01 `src/styles.css` verbatim plus replacement classes; `index.html` with markup and MathML verbatim, no inline script
-- [ ] T-U02 Figure mounting, `IntersectionObserver`/`ResizeObserver` wiring, pointer drag with capture
-- [ ] T-U03 Shared angle, sliders, readouts, wave presets, Riemann rule buttons, source-link titles
-- [ ] T-U04 Hero play/pause loop and "Close the gap" animation, honouring reduced motion and `document.hidden`
-- [ ] T-U05 `src/quiz.ts`: questions verbatim, render, score, Start over; no persistence (D-006)
-- [ ] T-U06 Page golden test: TS page reproduces every scenario at every width, lockstep and committed
-- [ ] T-U07 CSS parity test: every legacy rule kept; replacement classes carry the replaced declarations
+- [x] T-U01 `src/styles.css` verbatim plus replacement classes; `index.html` with markup and MathML verbatim, no inline script
+- [x] T-U02 Figure mounting, `IntersectionObserver`/`ResizeObserver` wiring, pointer drag with capture
+- [x] T-U03 Shared angle, sliders, readouts, wave presets, Riemann rule buttons, source-link titles
+- [x] T-U04 Hero play/pause loop and "Close the gap" animation, honouring reduced motion and `document.hidden`. Reproduces legacy's stall at h = 0.08 until Evan decides fix or keep (BLOCKED.md)
+- [x] T-U05 `src/quiz.ts`: questions verbatim, render, score, Start over; no persistence (D-006)
+- [x] T-U06 Page golden test: TS page reproduces every scenario at every width, lockstep and committed
+- [x] T-U07 CSS parity test: every legacy rule kept; replacement classes carry the replaced declarations
 
 ## G5 · Content review
 - [ ] T-V01 `CONTENT-REVIEW.md`: every dated or attributed claim, every formula, every quiz answer with its explanation, every source with its URL and the claims citing it; one checkbox per row

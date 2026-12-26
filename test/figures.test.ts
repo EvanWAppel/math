@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIGURES } from "../src/figures";
+import { FIGURES, type FigureId } from "../src/figures";
 import type { Effect, Geo, SliderId, State } from "../src/figures/types";
 
 const state = (v: Partial<Record<SliderId, number>> = {}, th = 0.8): State => ({
@@ -7,12 +7,8 @@ const state = (v: Partial<Record<SliderId, number>> = {}, th = 0.8): State => ({
   rule: 0,
   v: (id) => v[id] ?? 1,
 });
-const fig = (id: string) => {
-  const f = FIGURES[id];
-  if (!f) throw new Error(`no figure ${id}`);
-  return f;
-};
-const dragOf = (id: string, x: number, y: number, s: State, w: number): Effect => {
+const fig = (id: FigureId) => FIGURES[id];
+const dragOf = (id: FigureId, x: number, y: number, s: State, w: number): Effect => {
   const f = fig(id);
   const geo: Geo = {};
   f.draw(s, w, geo);
