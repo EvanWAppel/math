@@ -41,7 +41,7 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-U07 CSS parity test: every legacy rule kept; replacement classes carry the replaced declarations
 
 ## G5 · Content review
-- [ ] T-V01 `CONTENT-REVIEW.md`: every dated or attributed claim, every formula, every quiz answer with its explanation, every source with its URL and the claims citing it; one checkbox per row
+- [x] T-V01 `CONTENT-REVIEW.md`: every dated or attributed claim, every formula, every quiz answer with its explanation, every source with its URL and the claims citing it; one checkbox per row
 - [ ] T-V02 Evan ticks every row (BLOCKED.md); any correction is a DECISIONS entry and a golden exclusion
 
 ## G6 · Launch polish
