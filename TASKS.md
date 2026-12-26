@@ -8,7 +8,7 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 ## G0 · Requirements
 - [x] T-R01 Interview; PRD, TASKS and DECISIONS drafted 2026-12-25
 - [x] T-R02 Import the artifact as `legacy/index.html` (frozen oracle, version `1798229596-c007`)
-- [ ] T-R03 Create public repo `EvanWAppel/math`, protect `main`, auto-delete merged branches (needs Evan's go-ahead)
+- [x] T-R03 Create public repo `EvanWAppel/math`, protect `main`, auto-delete merged branches (2026-12-26)
 - [x] T-R04 Switch `CLAUDE.md`/`AGENTS.md` toolchain rules from Python to TypeScript
 
 ## G1 · Scaffold
