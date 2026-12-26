@@ -1,0 +1,32 @@
+{
+ "desktop": {
+  "hashes": [
+   "2bffd5a2c153f0dd",
+   "dd355e2b9153fc2f",
+   "dd355e2b9153fc2f",
+   "673dbb475bdf4f75",
+   "ca20d8ed41b21b64",
+   "d6b27b1c9aea8e9b"
+  ]
+ },
+ "mid": {
+  "hashes": [
+   "af505bbbe2f26886",
+   "b40b40e6d6e65bd8",
+   "b40b40e6d6e65bd8",
+   "18535d9f99b365f6",
+   "b2debfd0f9b8e17f",
+   "ae861c88dba02d94"
+  ]
+ },
+ "phone": {
+  "hashes": [
+   "f44e5d5fc2031b45",
+   "1677cf17ae491701",
+   "1677cf17ae491701",
+   "63a763df492d80b2",
+   "82444b15c8122fa0",
+   "0b0929f13da5a9ba"
+  ]
+ }
+}

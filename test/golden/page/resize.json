@@ -1,0 +1,23 @@
+{
+ "desktop": {
+  "hashes": [
+   "dd355e2b9153fc2f",
+   "1677cf17ae491701",
+   "dd355e2b9153fc2f"
+  ]
+ },
+ "mid": {
+  "hashes": [
+   "b40b40e6d6e65bd8",
+   "1677cf17ae491701",
+   "b40b40e6d6e65bd8"
+  ]
+ },
+ "phone": {
+  "hashes": [
+   "1677cf17ae491701",
+   "dd355e2b9153fc2f",
+   "1677cf17ae491701"
+  ]
+ }
+}
