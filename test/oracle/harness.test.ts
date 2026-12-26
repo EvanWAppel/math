@@ -7,7 +7,7 @@ import { VIEWPORTS, widthsFor } from "../helpers/widths";
 import { quantizeText } from "./encode";
 import { loadLegacyInternals } from "./internals";
 import { legacyHtml, legacyScripts } from "./legacySource";
-import { boot } from "./page";
+import { boot, snapRange } from "./page";
 import { playPage } from "./playPage";
 import { boundaryScenarios, scenarios } from "./scenarios";
 import { snapshot } from "./snapshot";
@@ -57,7 +57,10 @@ describe("the oracle", () => {
   it("each op changes the page exactly when it should", () => {
     // pointerup never redraws; ops marked `still` (cancels, paused frames, ignored input) must not.
     const wrong: string[] = [];
-    for (const sc of [...scenarios("desktop"), ...boundaryScenarios()]) {
+    const all = (Object.keys(VIEWPORTS) as (keyof typeof VIEWPORTS)[]).flatMap((vp) =>
+      scenarios(vp),
+    );
+    for (const sc of [...all, ...boundaryScenarios()]) {
       const t = playPage(html, sc).snaps.map((s) => json(s));
       sc.ops.forEach((op, i) => {
         const same = t[i + 1] === t[i];
@@ -106,7 +109,32 @@ describe("the oracle", () => {
     expect(L.C.r).toBe("var(--red)");
   });
 
-  it("quantizes decimals to 9 significant digits", () => {
-    expect(quantizeText('"0.1362348330220434 12 -3.5"')).toBe('"0.136234833 12 -3.5"');
+  it("quantizes long decimals to 9 significant digits and leaves short ones as written", () => {
+    expect(quantizeText('"0.1362348330220434 12 -3.5 0.50 1.000"')).toBe(
+      '"0.136234833 12 -3.5 0.50 1.000"',
+    );
+  });
+
+  it("snaps range values as a browser does", () => {
+    expect(snapRange("1.542", "0", "2.5", "0.01")).toBe("1.54");
+    expect(snapRange("1.545", "0", "2.5", "0.01")).toBe("1.55");
+    expect(snapRange("6.283185307179586", "0", "6.2832", "0.01")).toBe("6.28");
+    expect(snapRange("0.0752", "0.01", "2.5", "0.01")).toBe("0.08");
+    expect(snapRange("68.7549", "0", "360", "0.5")).toBe("69");
+    expect(snapRange("68.6", "0", "360", "0.5")).toBe("68.5");
+    expect(snapRange("-5", "-3.14", "3.14", "0.01")).toBe("-3.14");
+    expect(snapRange("50", "0", "360", "0.5")).toBe("50");
+  });
+
+  it("legacy's Close the gap stalls at h = 0.08 once values snap", () => {
+    const page = boot(html, { reducedMotion: false });
+    page.document.getElementById("play")?.click();
+    page.flushFrames();
+    page.document.getElementById("shrink")?.click();
+    page.frames(400);
+    const gh = page.document.getElementById("gh") as HTMLInputElement;
+    expect(gh.value).toBe("0.08");
+    expect(page.frames(1)).toBe(1);
+    expect(gh.value).toBe("0.08");
   });
 });

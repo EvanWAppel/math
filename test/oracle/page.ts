@@ -33,6 +33,30 @@ export interface Page {
 
 type Cb = (entries: { target: Element; isIntersecting?: boolean }[]) => void;
 
+const decimals = (s: string) => (s.split(".")[1] ?? "").length;
+
+/**
+ * HTML value sanitization for `type=range`, which browsers apply and jsdom doesn't: clamp to
+ * [min, max], with max lowered to the last step, then round to the nearest step from min,
+ * ties up. The quotient is taken to 12 digits so 1.545 / 0.01 rounds as the decimal 154.5.
+ */
+export function snapRange(
+  raw: string,
+  minA: string | null,
+  maxA: string | null,
+  stepA: string | null,
+): string {
+  const n = Number.parseFloat(raw);
+  if (!Number.isFinite(n) || stepA === "any") return raw;
+  const min = Number(minA ?? 0),
+    max = Number(maxA ?? 100),
+    step = Number(stepA ?? 1);
+  const dec = Math.max(decimals(stepA ?? "1"), decimals(minA ?? "0"));
+  const top = min + Math.floor(Number(((max - min) / step).toPrecision(12))) * step;
+  const k = Math.round(Number(((Math.min(Math.max(n, min), top) - min) / step).toPrecision(12)));
+  return String(Number(Math.min(min + k * step, top).toFixed(dec)));
+}
+
 export function boot(html: string, opts: BootOptions = {}): Page {
   const state = {
     widths: { ...widthsFor(opts.viewport ?? "desktop"), ...opts.widths } as Record<string, number>,
@@ -41,6 +65,7 @@ export function boot(html: string, opts: BootOptions = {}): Page {
     now: 1000,
   };
   const frames: { id: number; cb: (t: number) => void }[] = [];
+  const cancelled = new Set<number>();
   const intersectors: { cb: Cb; targets: Element[] }[] = [];
   const resizers: { cb: Cb; targets: Element[] }[] = [];
   const errors: unknown[] = [];
@@ -77,9 +102,33 @@ export function boot(html: string, opts: BootOptions = {}): Page {
         return id;
       };
       w.cancelAnimationFrame = (id: number) => {
+        cancelled.add(id);
         const i = frames.findIndex((f) => f.id === id);
         if (i >= 0) frames.splice(i, 1);
       };
+      const value = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");
+      if (!value?.get || !value.set) throw new Error("no HTMLInputElement.value accessor");
+      const { get, set } = value;
+      Object.defineProperty(window.HTMLInputElement.prototype, "value", {
+        configurable: true,
+        get(this: HTMLInputElement) {
+          return get.call(this);
+        },
+        set(this: HTMLInputElement, v: unknown) {
+          const s = String(v);
+          set.call(
+            this,
+            this.type === "range"
+              ? snapRange(
+                  s,
+                  this.getAttribute("min"),
+                  this.getAttribute("max"),
+                  this.getAttribute("step"),
+                )
+              : s,
+          );
+        },
+      });
       Object.defineProperty(window.performance, "now", { value: () => state.now });
       w.IntersectionObserver = observer(intersectors);
       w.ResizeObserver = observer(resizers);
@@ -143,7 +192,8 @@ export function boot(html: string, opts: BootOptions = {}): Page {
       for (let i = 0; i < n && frames.length; i++) {
         state.now += ms;
         const batch = frames.splice(0);
-        for (const f of batch) f.cb(state.now);
+        // A frame cancelled by an earlier callback in the same batch doesn't run, as in a browser.
+        for (const f of batch) if (!cancelled.has(f.id)) f.cb(state.now);
         run += batch.length;
       }
       return run;

@@ -81,22 +81,24 @@ function props(el: Element): Record<string, string | boolean> | undefined {
   return undefined;
 }
 
-export function project(node: globalThis.Node): Node | null {
-  if (node.nodeType === 3) {
-    const t = (node.textContent ?? "").replace(/\s+/g, " ");
-    return t.trim() ? t : null;
-  }
+const XHTML = "http://www.w3.org/1999/xhtml";
+
+/** Whitespace-only text collapses to one space rather than vanishing: it renders inline. */
+export function project(node: globalThis.Node, parentNs = XHTML): Node | null {
+  if (node.nodeType === 3) return (node.textContent ?? "").replace(/\s+/g, " ") || null;
   if (node.nodeType !== 1) return null;
   const el = node as Element;
   const tag = el.tagName.toLowerCase();
   if (tag === "script") return null;
   const { a, s } = attrs(el);
+  // A tag in the wrong namespace (an HTML <line>) renders nothing, so the namespace is recorded.
+  if (el.namespaceURI !== parentNs) a["@ns"] = el.namespaceURI ?? "";
   const out: Node = { t: tag, a, c: [] };
   if (s) out.s = s;
   const p = props(el);
   if (p) out.p = p;
   for (const ch of el.childNodes) {
-    const x = project(ch);
+    const x = project(ch, el.namespaceURI ?? parentNs);
     if (x !== null) out.c.push(x);
   }
   return out;

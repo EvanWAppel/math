@@ -12,7 +12,7 @@ type OpBase =
   | {
       op: "pointer";
       fig: string;
-      type: "pointerdown" | "pointermove" | "pointerup";
+      type: "pointerdown" | "pointermove" | "pointerup" | "pointercancel";
       x: number;
       y: number;
       pointerType?: "mouse" | "touch" | "pen";
@@ -99,6 +99,8 @@ export function apply(page: Page, op: Op): void {
 /** Mark ops that should not change the page: cancels, paused frames, ignored input. */
 const still = (...ops: Op[]): Op[] => ops.map((o) => ({ ...o, still: true }));
 
+const xy = ([x, y]: [number, number]) => ({ x, y });
+
 const range = (id: string, ...values: (number | string)[]): Op[] =>
   values.map((value) => ({ op: "range", id, value }));
 const click = (sel: string): Op => ({ op: "click", sel });
@@ -107,16 +109,28 @@ const drag = (
   pts: [number, number][],
   pointerType: "mouse" | "touch" = "mouse",
   handle = false,
-): Op[] =>
-  pts.map(([x, y], i) => ({
+): Op[] => [
+  // Down at the first point, a move to each later one, then up where the last move ended.
+  ...pts.map(
+    ([x, y], i): Op => ({
+      op: "pointer",
+      fig,
+      type: i === 0 ? "pointerdown" : "pointermove",
+      x,
+      y,
+      pointerType,
+      ...(handle && i === 0 ? { handle } : {}),
+    }),
+  ),
+  {
     op: "pointer",
     fig,
-    type: i === 0 ? "pointerdown" : i === pts.length - 1 ? "pointerup" : "pointermove",
-    x,
-    y,
+    type: "pointerup",
+    x: pts.at(-1)?.[0] ?? 0,
+    y: pts.at(-1)?.[1] ?? 0,
     pointerType,
-    ...(handle && i === 0 ? { handle } : {}),
-  }));
+  },
+];
 
 /** The `Point x` style drags map pointer x across the figure's width. */
 const across = (w: number, ...fracs: number[]): [number, number][] =>
@@ -154,16 +168,29 @@ export function scenarios(vp: Viewport): Scenario[] {
       boot: base,
       ops: range("theta", 0, 50, 89.5, 90, 90.5, 135, 180, 225, 270, 315, 360),
     },
-    { id: "shared-angle", boot: base, ops: [...range("t2", 135, 300), ...range("t3", 225, 45)] },
+    {
+      id: "shared-angle",
+      boot: base,
+      ops: [...range("t2", 0, 135, 300, 360), ...range("t3", 225, 45)],
+    },
     {
       id: "hero-drag-mouse",
       boot: base,
-      ops: drag("hero", [
-        around(...heroC, heroR, 1),
-        around(...heroC, heroR, 2.5),
-        around(...heroC, heroR, 4),
-        [5, 5],
-      ]),
+      ops: [
+        ...drag("hero", [
+          around(...heroC, heroR, 1),
+          around(...heroC, heroR, 2.5),
+          around(...heroC, heroR, 4),
+          [5, 5],
+        ]),
+        // After pointerup, and after pointercancel, moves no longer drag.
+        ...still({ op: "pointer", fig: "hero", type: "pointermove", x: 40, y: 200 }),
+        { op: "pointer", fig: "hero", type: "pointerdown", ...xy(around(...heroC, heroR, 0.5)) },
+        ...still(
+          { op: "pointer", fig: "hero", type: "pointercancel", x: 0, y: 0 },
+          { op: "pointer", fig: "hero", type: "pointermove", ...xy(around(...heroC, heroR, 3)) },
+        ),
+      ],
     },
     {
       id: "hero-drag-touch",
@@ -246,15 +273,40 @@ export function scenarios(vp: Viewport): Scenario[] {
       ],
     },
     {
+      id: "hero-offscreen",
+      boot: base,
+      ops: [
+        ...still({ op: "intersect", ids: ["hero"], on: false }),
+        ...range("t2", 210),
+        { op: "intersect", ids: ["hero"], on: true },
+      ],
+    },
+    {
       id: "radians",
       boot: base,
       ops: [
-        ...range("rr", 0, 0.004, 1, 3, 3.14, 4.5, 5.6, 6.2832),
-        // Near a full turn, a pointer just past 0 snaps to 2π; near 0, a pointer just below 2π snaps to 0.
+        // 6.2832 sanitizes to 6.28, the slider's last step, so the full-circle wedge never shows.
+        ...range("rr", 0, 0.01, 1, 3, 3.14, 4.5, 5.6, 6.2832),
+        // Near a full turn, a pointer just past 0 snaps to 2π (6.28); near 0, a pointer just
+        // below 2π snaps to 0. The second move lands on the same snapped value.
         ...range("rr", 5.5),
-        ...drag("rad", [around(...radC, radR, 0.3), around(...radC, radR, 0.6)]),
+        { op: "pointer", fig: "rad", type: "pointerdown", ...xy(around(...radC, radR, 0.3)) },
+        ...still({
+          op: "pointer",
+          fig: "rad",
+          type: "pointermove",
+          ...xy(around(...radC, radR, 0.6)),
+        }),
+        { op: "pointer", fig: "rad", type: "pointerup", ...xy(around(...radC, radR, 0.6)) },
         ...range("rr", 0.5),
-        ...drag("rad", [around(...radC, radR, -0.3), around(...radC, radR, -0.6)]),
+        { op: "pointer", fig: "rad", type: "pointerdown", ...xy(around(...radC, radR, -0.3)) },
+        ...still({
+          op: "pointer",
+          fig: "rad",
+          type: "pointermove",
+          ...xy(around(...radC, radR, -0.6)),
+        }),
+        { op: "pointer", fig: "rad", type: "pointerup", ...xy(around(...radC, radR, -0.6)) },
         ...drag("rad", [around(...radC, radR, 2), around(...radC, radR, 4)], "touch", true),
       ],
     },
@@ -284,10 +336,10 @@ export function scenarios(vp: Viewport): Scenario[] {
       id: "waves",
       boot: base,
       ops: [
-        ...range("wA", 0.2, 2.5),
+        ...range("wA", 0.2, 2.5, 1.3),
         ...range("wB", 0.5, 4, 2.2),
         ...range("wC", -3.14, 3.14, 0),
-        ...range("wD", -1, 1),
+        ...range("wD", -1, 1, 0.2),
         click('[data-w="1,1,0,0"]'),
         click('[data-w="1,1,-1.57,0"]'),
         click('[data-w="2,3,0,0"]'),
@@ -311,7 +363,10 @@ export function scenarios(vp: Viewport): Scenario[] {
         ...still({ op: "flush" }),
         click("#shrink"),
         { op: "frames", n: 10 },
-        { op: "flush" },
+        // Browsers snap h to 0.01 steps, so the shrink stalls at 0.08 and keeps requesting
+        // frames (a legacy bug, BLOCKED.md). The last batch shows it stays put.
+        { op: "frames", n: 300 },
+        ...still({ op: "frames", n: 50 }),
       ],
     },
     {
@@ -348,9 +403,9 @@ export function scenarios(vp: Viewport): Scenario[] {
         { op: "frames", n: 3 },
         ...range("gx", 2),
         { op: "frames", n: 3 },
-        ...drag("sec", across(W.sec, 0.6, 0.7)),
+        ...drag("sec", across(W.sec, 0.35, 0.4)),
         { op: "frames", n: 3 },
-        { op: "flush" },
+        { op: "frames", n: 300 },
       ],
     },
     {
@@ -360,12 +415,12 @@ export function scenarios(vp: Viewport): Scenario[] {
         click("#play"),
         ...still({ op: "flush" }),
         click("#shrink"),
-        { op: "flush" },
+        { op: "frames", n: 300 },
         click("#shrink"),
         { op: "frames", n: 4 },
         click("#shrink"),
         { op: "frames", n: 2 },
-        { op: "flush" },
+        { op: "frames", n: 300 },
       ],
     },
     {
@@ -435,7 +490,13 @@ export function scenarios(vp: Viewport): Scenario[] {
     {
       id: "quiz-mixed",
       boot: base,
-      ops: [click("#q3-2"), click("#q0-2"), click("#again"), click("#q5-2")],
+      ops: [
+        click("#q3-2"),
+        ...still(click("#qs .q h3")),
+        click("#q0-2"),
+        click("#again"),
+        click("#q5-2"),
+      ],
       expectText: ["1 right of 1 answered"],
     },
     {
