@@ -41,17 +41,17 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-U07 CSS parity test: every legacy rule kept; replacement classes carry the replaced declarations
 
 ## G5 · Content review
-- [ ] T-V01 `CONTENT-REVIEW.md`: every dated or attributed claim, every formula, every quiz answer with its explanation, every source with its URL and the claims citing it; one checkbox per row
+- [x] T-V01 `CONTENT-REVIEW.md`: every dated or attributed claim, every formula, every quiz answer with its explanation, every source with its URL and the claims citing it; one checkbox per row
 - [ ] T-V02 Evan ticks every row (BLOCKED.md); any correction is a DECISIONS entry and a golden exclusion
 
 ## G6 · Launch polish
-- [ ] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence. Check the subsets cover θ, π, √, ∫, ∑, ′ and the minus sign. Don't add STIX Two Text 600 italic: legacy's faux bold is part of the look (D-008)
-- [ ] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
-- [ ] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP, `frame-ancestors 'none'`; immutable `/assets/*`
-- [ ] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
+- [x] T-P01 Self-host Jost (400/500/600), STIX Two Text (400, 400 italic, 600) and STIX Two Math via `@fontsource`; if STIX Two Math isn't published there, vendor the OFL woff2 with its licence. Check the subsets cover θ, π, √, ∫, ∑, ′ and the minus sign. Don't add STIX Two Text 600 italic: legacy's faux bold is part of the look (D-008)
+- [x] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
+- [x] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP, `frame-ancestors 'none'`; immutable `/assets/*`
+- [x] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
 
 ## G7 · Deploy
-- [ ] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404
+- [x] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404
 - [ ] T-L02 Evan merges the group PRs, connects the repo in Workers Builds (build `pnpm build`, deploy `npx wrangler deploy`) and attaches `math.evanappel.me` (BLOCKED.md)
 - [ ] T-L03 Evan checks the live domain by eye on a phone and a desktop, MathML included
 - [ ] T-L04 curl smoke test of the live domain: headers, HTTP→HTTPS, injected beacon, `*.workers.dev` closed
