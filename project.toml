@@ -11,10 +11,10 @@ on_site = false
 verified = true
 
 [deploy]
-host = "none"
-services = []
-domain = ""
-origin_urls_closed = "n/a"
+host = "self"                  # Cloudflare Workers static assets via Workers Builds (D-007); enum has no cloudflare value, as traffic-jam
+services = ["math"]            # Worker name; custom domain attached in the dashboard (D-007)
+domain = "math.evanappel.me"
+origin_urls_closed = "unknown" # workers_dev/preview_urls off in config; curl-verify after launch (T-L04)
 
 [auth]
 scheme = "none"
@@ -41,6 +41,6 @@ done = []
 description = "Trigonometry and calculus drawn from one circle: drag points and move sliders through radians, sine and cosine, tangent, waves, derivatives, integrals, the fundamental theorem and Taylor series, then practice, with cited sources"
 
 [commands]
-setup = "uv sync"
-test = "uv run pytest -q"
-lint = "uv run ruff check ."
+setup = "pnpm install"
+test = "pnpm test"
+lint = "pnpm lint"

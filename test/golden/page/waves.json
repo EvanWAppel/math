@@ -1,0 +1,62 @@
+{
+ "desktop": {
+  "hashes": [
+   "82144cd8042e2aaa",
+   "14abdcecc9db0f81",
+   "e945796461871fb3",
+   "a61ff71eefeb9f70",
+   "7492a3056d66e692",
+   "2f9144be23b03819",
+   "81ca8c2eef26bcab",
+   "a3eeff949ad7e5e2",
+   "fe0a7c72b6ee6f0f",
+   "00d9ba616fd3a808",
+   "8afdbb3a49378b34",
+   "f8bb34636e5dc2cd",
+   "128022c88190469c",
+   "e4f56730ec406596",
+   "25dfe4b0f596349f",
+   "5f9fc6a51ec52dfb"
+  ]
+ },
+ "mid": {
+  "hashes": [
+   "577ef6a364497dcb",
+   "9c97f517cc039dd2",
+   "260f4753073fa5ff",
+   "0b990c9a23a7b942",
+   "9c6920aa70ed8982",
+   "ec086f4214fa20b6",
+   "27b7a62e1dd027ff",
+   "d0f241cc8d345308",
+   "e5586d5c36b6bfab",
+   "441cb00f906d67f6",
+   "22d312e1da706321",
+   "e608d3a767939bbf",
+   "b27bf6f585e79a0b",
+   "25e1e5200dbdbc8c",
+   "73aef6b81ab1ae11",
+   "f00e4c8d3328788d"
+  ]
+ },
+ "phone": {
+  "hashes": [
+   "3ead05e61a78c321",
+   "2a8b593e44cc2b7d",
+   "e7b9bf7a93b9f0bd",
+   "8d3b52b44ce962e6",
+   "240093a1c09a7a58",
+   "3cd13cdffe74294e",
+   "79783b4e5f7f4490",
+   "58af9968ddace786",
+   "2fe6b1fb692bf8f1",
+   "32cf3346b08d6887",
+   "2e2d2f9b1b23b855",
+   "35bb2090600f8a8a",
+   "38e7735c960ca617",
+   "b4ce04970d60a7a2",
+   "582d7180e8d9b0b1",
+   "45c496390b1ddf29"
+  ]
+ }
+}

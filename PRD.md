@@ -117,7 +117,8 @@ Changes from the artifact, all chosen in the interview:
   `getBoundingClientRect`, `setPointerCapture` and a `PointerEvent` fallback for drags;
   `matchMedia` (reduced motion on by default, so nothing autoplays; read once at boot, so
   animation scenarios boot with motion on); manual `requestAnimationFrame`,
-  `cancelAnimationFrame` and `performance.now`; a settable `document.hidden`; a real URL.
+  `cancelAnimationFrame` and `performance.now`; a settable `document.hidden`; range-input value
+  sanitization (clamp, then round to the nearest step, as browsers do and jsdom doesn't); a real URL.
   jsdom's `pretendToBeVisual` stays off, since it also changes `document.hidden` and installs
   its own animation frames.
 - **Widths.** jsdom has no layout, so each figure's `clientWidth` comes from a table computed

@@ -24,6 +24,8 @@ orchestrator's brief: stop and report the question instead.
 ## Project-specific rules
 
 - TypeScript, not Python: pnpm, Vitest, Biome, `tsc --noEmit`, prek.
+- Run on Node 26.15.0 exactly (`.node-version`). A test fails on any other Node, so goldens are
+  never recorded on another V8.
 - `legacy/index.html` is the frozen oracle. Never edit it. The TS build must match its goldens.
 - Port the figure functions in their original order of floating-point operations. The lockstep
   test compares exactly; committed goldens are quantized (D-009).
