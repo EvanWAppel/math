@@ -19,18 +19,26 @@ export const C = {
 } as const;
 export type Col = keyof typeof C;
 
-/** A colour key, or any literal paint such as `none` or `#ffffff2e`. */
-const paint = (v: string): string => (C as Record<string, string>)[v] || v;
+/** A colour key, or a literal paint: `none` or a hex colour such as `#ffffff2e`. */
+export type Paint = Col | "none" | `#${string}`;
+const paint = (v: Paint): string => (C as Record<string, string>)[v] || v;
 
 type Fn = (t: number) => number;
 
 export const L = (x1: number, y1: number, x2: number, y2: number, c: Col = "k", w = 2, x = "") =>
   `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${C[c]}" stroke-width="${w}" ${x}/>`;
 
-export const O = (x: number, y: number, r: number, fill = "none", st = "none", w = 2) =>
+export const O = (
+  x: number,
+  y: number,
+  r: number,
+  fill: Paint = "none",
+  st: Paint = "none",
+  w = 2,
+) =>
   `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(max(0, r))}" fill="${paint(fill)}" stroke="${paint(st)}" stroke-width="${w}"/>`;
 
-export const G = (pts: number[][], fill: string, st = "none", w = 2, x = "") =>
+export const G = (pts: number[][], fill: Paint, st: Paint = "none", w = 2, x = "") =>
   `<polygon points="${pts.map((p) => p.map(n1).join()).join(" ")}" fill="${paint(fill)}" stroke="${paint(st)}" stroke-width="${w}" ${x}/>`;
 
 export const X = (

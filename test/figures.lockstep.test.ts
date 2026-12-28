@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FIGURES } from "../src/figures";
-import type { Geo, SliderId, State } from "../src/figures/types";
+import type { SliderId, State } from "../src/figures/types";
 import { n1 } from "../src/format";
 import { FIGURES as IDS, type Viewport } from "./helpers/widths";
 import { exposedLegacyHtml, internalsOf } from "./oracle/internals";
@@ -30,8 +30,7 @@ function compare(page: Page, where: string, out: string[]) {
   for (const id of IDS) {
     const el = d.getElementById(id) as unknown as SVGSVGElement;
     const fig = FIGURES[id];
-    if (!fig) throw new Error(`no figure ${id}`);
-    const [h, m, g] = fig.draw(st, el.clientWidth, {} as Geo);
+    const [h, m, g] = fig.draw(st, el.clientWidth, {});
     const probe = d.createElementNS("http://www.w3.org/2000/svg", "g");
     probe.innerHTML = m;
     const theirs = el.firstElementChild;
