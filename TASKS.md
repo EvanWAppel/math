@@ -51,7 +51,7 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-P04 CSP guard test over `dist/`, the figure `draw()` markup, and every rendered scenario (only `height` on figure `<svg>` roots allowed)
 
 ## G7 · Deploy
-- [ ] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404
+- [x] T-L01 `wrangler.jsonc`: assets `./dist`, no script, `workers_dev` and `preview_urls` off (D-007); wrangler pinned; `compatibility_date` no later than the bundled `workerd`; `wrangler dev` curl check of headers on `/`, `/assets/*`, `og.png` and the 404
 - [ ] T-L02 Evan merges the group PRs, connects the repo in Workers Builds (build `pnpm build`, deploy `npx wrangler deploy`) and attaches `math.evanappel.me` (BLOCKED.md)
 - [ ] T-L03 Evan checks the live domain by eye on a phone and a desktop, MathML included
 - [ ] T-L04 curl smoke test of the live domain: headers, HTTP→HTTPS, injected beacon, `*.workers.dev` closed
