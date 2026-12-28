@@ -12,6 +12,9 @@ export default defineConfig({
     cssMinify: false,
     // Never inline assets as data: URIs; the CSP's font-src and img-src are 'self' (PRD).
     assetsInlineLimit: 0,
+    // The page has one module and no dynamic imports, so the polyfill is dead code; where it
+    // runs it watches every DOM mutation, which the hero animation makes on each frame.
+    modulePreload: { polyfill: false },
   },
   test: {
     include: ["test/**/*.test.ts"],
