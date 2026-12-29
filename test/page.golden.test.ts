@@ -40,7 +40,10 @@ function firstDiff(a: unknown[], b: unknown[]): string | null {
 }
 
 const vps = Object.keys(VIEWPORTS) as Viewport[];
-const all = [...vps.flatMap((vp) => scenarios(vp)), ...boundaryScenarios()];
+// Scenarios a logged fix changes are legacy-only (D-005); test/closeGap.test.ts pins the fix.
+const all = [...vps.flatMap((vp) => scenarios(vp)), ...boundaryScenarios()].filter(
+  (s) => !s.fixedBy,
+);
 
 describe("the TS page in lockstep with legacy", () => {
   it.each(all.map((s) => [s.id, s] as const))("%s", (_id, sc) => {

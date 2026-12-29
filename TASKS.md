@@ -35,7 +35,7 @@ fresh-context review before each merge to `main`. Deadline: live by Sunday 2026-
 - [x] T-U01 `src/styles.css` verbatim plus replacement classes; `index.html` with markup and MathML verbatim, no inline script
 - [x] T-U02 Figure mounting, `IntersectionObserver`/`ResizeObserver` wiring, pointer drag with capture
 - [x] T-U03 Shared angle, sliders, readouts, wave presets, Riemann rule buttons, source-link titles
-- [x] T-U04 Hero play/pause loop and "Close the gap" animation, honouring reduced motion and `document.hidden`. Reproduces legacy's stall at h = 0.08 until Evan decides fix or keep (BLOCKED.md)
+- [x] T-U04 Hero play/pause loop and "Close the gap" animation, honouring reduced motion and `document.hidden`. Close the gap finishes at 0.01 (D-011; legacy stalls at 0.08)
 - [x] T-U05 `src/quiz.ts`: questions verbatim, render, score, Start over; no persistence (D-006)
 - [x] T-U06 Page golden test: TS page reproduces every scenario at every width, lockstep and committed
 - [x] T-U07 CSS parity test: every legacy rule kept; replacement classes carry the replaced declarations

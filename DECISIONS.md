@@ -51,3 +51,8 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** one branch and PR per task group, a fresh-context review before each merge, and GitHub Actions (lint, typecheck, test, build) required on `main`.
 **Rejected:** fanning G3's twelve figure modules out to worktree subagents.
 **Why:** the figures share `src/svg.ts`, the snapshot harness and the colour classes, and each one is small. Parallel worktrees would mostly add merge work against a two-day deadline.
+
+## D-011 · 2026-12-28 · Close the gap finishes at h = 0.01 *(confirmed by Evan 2026-12-28)*
+**Chose:** in the "Close the gap" loop, once a shrink step no longer changes h, set h to 0.01 and stop. This is a logged fix under D-005. Legacy's goldens are unchanged. The three scenarios that run into the stall (`close-gap-full`, `-input-and-drag`, `-restart`) carry `fixedBy: "D-011"` and are skipped by the port's comparisons, and `test/closeGap.test.ts` pins the fix and checks the port matches legacy frame for frame up to the stall.
+**Rejected:** keeping legacy's behaviour. Browsers snap the slider to 0.01 steps, and 0.08 × 0.965 − 0.002 = 0.0752 rounds back to 0.08, so legacy stops visibly at 0.08 and requests animation frames forever.
+**Why:** found by the PR #3 review once the harness snapped range values as browsers do. The button promises to close the gap, and an endless frame loop costs battery for nothing.

@@ -203,6 +203,9 @@ export function mountPage(doc: Document = document): void {
     const st = () => {
       const h = val("gh");
       put("gh", max(0.01, h * 0.965 - 0.002));
+      // D-011: the slider snaps to 0.01 steps, so near 0.08 a shrink step rounds back to the
+      // same value and legacy loops forever there. Once a step stops changing h, finish at 0.01.
+      if (val("gh") === h) return put("gh", 0.01);
       if (val("gh") > 0.011) shr = win.requestAnimationFrame(st);
     };
     st();

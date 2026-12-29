@@ -45,10 +45,13 @@ afterAll(() => rmSync(out, { recursive: true, force: true }));
 describe("the shipped bundle in lockstep with legacy", () => {
   it("every desktop scenario", () => {
     const legacy = legacyHtml();
-    const bad = scenarios("desktop").filter(
-      (sc) =>
-        JSON.stringify(playPage(legacy, sc).snaps) !== JSON.stringify(playPage(shipped, sc).snaps),
-    );
+    const bad = scenarios("desktop")
+      .filter((sc) => !sc.fixedBy)
+      .filter(
+        (sc) =>
+          JSON.stringify(playPage(legacy, sc).snaps) !==
+          JSON.stringify(playPage(shipped, sc).snaps),
+      );
     expect(bad.map((s) => s.id)).toEqual([]);
   }, 300_000);
 });

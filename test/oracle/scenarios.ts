@@ -32,6 +32,9 @@ export interface Scenario {
   ops: Op[];
   /** Text the final page must contain, so a scenario can't pass vacuously. */
   expectText?: string[];
+  /** A logged fix (DECISIONS id) that makes the port differ from legacy here (D-005). Legacy
+   * still records its goldens; port comparisons skip the scenario, and a unit test pins the fix. */
+  fixedBy?: string;
 }
 
 export function apply(page: Page, op: Op): void {
@@ -357,6 +360,7 @@ export function scenarios(vp: Viewport): Scenario[] {
     },
     {
       id: "close-gap-full",
+      fixedBy: "D-011",
       boot: motion,
       ops: [
         click("#play"),
@@ -393,6 +397,7 @@ export function scenarios(vp: Viewport): Scenario[] {
     },
     {
       id: "close-gap-input-and-drag",
+      fixedBy: "D-011",
       boot: motion,
       ops: [
         click("#play"),
@@ -410,6 +415,7 @@ export function scenarios(vp: Viewport): Scenario[] {
     },
     {
       id: "close-gap-restart",
+      fixedBy: "D-011",
       boot: motion,
       ops: [
         click("#play"),
